@@ -13,7 +13,7 @@
 
 ## How to run
 ```
-python -m pytest -q                  # 25 tests: 11 existing + 14 new
+python -m pytest -q                  # 29 tests: 11 existing + 14 comparison + 4 rerun check
 python run_compare.py --quick        # chain check, about 30 s: writes results_quick/ and paper_quick/ (not results)
 python run_compare.py                # full design: writes results/compare*.{json,csv,txt}, paper/numbers.tex, paper/fig_prelim.pdf
 python make_paper_numbers.py         # optional: rewrite paper/ from results/ (add --mse-style decimals for 4 decimal places)
@@ -63,3 +63,6 @@ up to about 20 min on a 4-core laptop, since the forest fits run on all cores.
 ## README update
 - `README.md` is rewritten for the early draft, so it is now a changed file (the "no existing file was changed" heading above refers to the code).
 - File descriptions changed: `check_gym.py` and `run_baseline.py` say what they do instead of "Feedback step" labels; `results/` lists the comparison files; the new scripts, tests and `paper/` files are added.
+
+## Rerun check
+- New `check_rerun.py` compares a rerun's `results/` (and optionally `paper/numbers.tex`) with the committed files, ignoring only timing fields, and ends with `RERUN MATCHES THE COMMITTED RUN` or `RERUN DIFFERS: n file(s)`; `test_check_rerun.py` adds 4 tests (29 in total), and the README's "Run it" section now lists the full rerun for Windows and macOS.
