@@ -1,0 +1,65 @@
+# Changes: random forest and MLP comparison at 40 training trajectories
+
+## New files (no existing file was changed)
+| File | What it is |
+|---|---|
+| `pendulum_il/compare.py` | RF and MLP pipelines with the design's fixed parameters, their 8-setting grids, the new RF/MLP seed stream, grouped CV on a given fold assignment, joint paired bootstrap |
+| `run_compare.py` | One run of degree-1 ridge, CV-chosen ridge, RF and MLP: CV per seed on the ridge folds, then refit, test MSE and batched closed loop on the shared test sets; writes the results files, then calls `make_paper_numbers.py` |
+| `make_paper_numbers.py` | Reads `results/compare.json` and `results/check_gym.json`; writes `paper/numbers.tex` (all macros of the numbers interface) and `paper/fig_prelim.pdf` |
+| `test_compare.py` | 14 tests (seed streams, reproduction of the committed ridge numbers, design grids, same folds, whole-trajectory folds, leakage guards, clipping, batching, bootstrap, numbers interface, formats, MSE format rules) |
+| `CHANGES.md` | This file |
+
+`sim.py`, `data.py`, `stats.py`, `baseline.py`, `run_baseline.py` and everything in `results/` are unchanged.
+
+## How to run
+```
+python -m pytest -q                  # 25 tests: 11 existing + 14 new
+python run_compare.py --quick        # chain check, about 30 s: writes results_quick/ and paper_quick/ (not results)
+python run_compare.py                # full design: writes results/compare*.{json,csv,txt}, paper/numbers.tex, paper/fig_prelim.pdf
+python make_paper_numbers.py         # optional: rewrite paper/ from results/ (add --mse-style decimals for 4 decimal places)
+```
+The full run writes `results/compare.json`, `results/compare_per_seed.csv`, `results/compare_cv_table.csv`,
+`results/compare_log.txt` (command, start time, package versions, platform, per-seed lines, run time),
+`paper/numbers.tex` and `paper/fig_prelim.pdf`. It does not touch `results/results.json` or the other baseline files.
+The quick run writes only to `results_quick/` and `paper_quick/`, and its `numbers.tex` says it is a quick run.
+
+Estimated full run time: about 7 min on a 16-core machine (measured fit and rollout times at full size); allow
+up to about 20 min on a 4-core laptop, since the forest fits run on all cores.
+
+## Design points in the code
+- Data, folds, test sets, clipping and success test come from the existing functions. For each training seed I copy
+  the generator just before `cross_validate` draws its folds, so RF and MLP are cross-validated on exactly the
+  ridge folds (a test checks the fold array and that the ridge CV rows are reproduced from it).
+- RF and MLP random states come from a new child (index 5) of the master seed, one child per training seed;
+  children 0-4 (check, test trajectories, test starts, training, bootstrap) are untouched. The test
+  `test_ridge_numbers_reproduce_committed_results` reruns the full ridge part and matches
+  `results/results.json` per seed and in the summary (relative tolerance 1e-9), bootstrap intervals included.
+- `select()` receives training data only; the test sets are used after every method's setting is fixed for that
+  seed. A test runs the pipeline with two different test sets and checks that CV results and choices are identical.
+- The MLP scaler is inside the Pipeline, so it is refit on the training folds only.
+- Predictions are clipped to +/-2 in CV and in evaluation; the closed loop makes one predict call per time step
+  over all starts.
+- Forest prediction is switched to one job after fitting: parallel prediction adds the trees in thread order and
+  changed the last digits between identical runs. With one job, two `--quick` runs give identical results.
+- Paired differences (method minus CV-chosen ridge) use one set of resampled seeds for all methods. The ridge
+  bootstrap intervals use the same stream, in the same order, as `run_baseline.py`.
+- MLP fits that stop at `max_iter` are counted in `compare_per_seed.csv` (`mlp_cv_not_converged`,
+  `mlp_refit_not_converged`).
+
+## Number format
+- MSE macros now default to 4 significant figures (each mean, interval bound, CV MSE and difference rounded on its own value; each standard error with the same decimal places as its mean); `--mse-style decimals` gives the earlier 4-decimal output, and only the format changed, not any computed value.
+
+## Known limits
+- MSE format: with 4 significant figures an exact zero (for example a paired bound when both methods chose the
+  same model in every resample) prints as `0.0000`. A standard error can show fewer than 4 significant figures,
+  because it follows its mean's decimal places (`\mseSERidgeOne` is `0.0008`). `numbers.tex` lists the 4-decimal
+  reading in a comment wherever the two differ.
+- `\simStepErr` and `\simRunErr` are written in plain e-notation (`1.2e-8`), because macro values hold no `$`.
+- `\runtimeMin` is the comparison run itself (data, CV, evaluation, bootstrap), without writing the paper files.
+- The full run used Python 3.14.5, numpy 2.5.4, scipy 1.18.1, scikit-learn 1.9.1, matplotlib 3.11.2 (as recorded
+  in `results/compare_log.txt`). The test suite and `--quick` were also run under Python 3.12. Other versions can
+  change the RF and MLP numbers.
+
+## README update
+- `README.md` is rewritten for the early draft, so it is now a changed file (the "no existing file was changed" heading above refers to the code).
+- File descriptions changed: `check_gym.py` and `run_baseline.py` say what they do instead of "Feedback step" labels; `results/` lists the comparison files; the new scripts, tests and `paper/` files are added.

@@ -1,0 +1,22 @@
+command: python run_compare.py; started 2026-11-16T16:03:40-05:00
+sizes: {'n_seeds': 10, 'n_train_traj': 40, 'n_test_traj': 100, 'n_test_starts': 500}
+versions: {'python': '3.14.5', 'numpy': '2.5.4', 'scipy': '1.18.1', 'sklearn': '1.9.1', 'matplotlib': '3.11.2'}; platform Windows-11-10.0.26200-SP0
+test MSE set: 100 expert trajectories -> 20000 pairs; closed-loop set: 500 starts
+seed 0 (21.7 s): ridge_degree1: degree=1, alpha=0.01, MSE 0.1400, success 0.000 | ridge_cv: degree=5, alpha=0.01, MSE 0.0550, success 0.000 | rf: max_depth=16, min_samples_leaf=1, MSE 0.0133, success 0.936 | mlp: width=16, alpha=0.0001, learning_rate_init=0.01, MSE 0.0001, success 0.958
+seed 1 (22.5 s): ridge_degree1: degree=1, alpha=0.01, MSE 0.1394, success 0.000 | ridge_cv: degree=5, alpha=0.01, MSE 0.0415, success 0.000 | rf: max_depth=None, min_samples_leaf=1, MSE 0.0118, success 0.814 | mlp: width=64, alpha=0.0001, learning_rate_init=0.001, MSE 0.0002, success 0.964
+seed 2 (23.3 s): ridge_degree1: degree=1, alpha=0.01, MSE 0.1422, success 0.000 | ridge_cv: degree=5, alpha=0.01, MSE 0.0498, success 0.000 | rf: max_depth=None, min_samples_leaf=1, MSE 0.0137, success 0.000 | mlp: width=16, alpha=0.01, learning_rate_init=0.01, MSE 0.0003, success 0.962
+seed 3 (24.4 s): ridge_degree1: degree=1, alpha=0.01, MSE 0.1393, success 0.000 | ridge_cv: degree=5, alpha=0.01, MSE 0.0424, success 0.000 | rf: max_depth=None, min_samples_leaf=1, MSE 0.0108, success 0.526 | mlp: width=64, alpha=0.0001, learning_rate_init=0.001, MSE 0.0001, success 0.956
+seed 4 (23.9 s): ridge_degree1: degree=1, alpha=0.01, MSE 0.1391, success 0.000 | ridge_cv: degree=5, alpha=0.01, MSE 0.0472, success 0.000 | rf: max_depth=None, min_samples_leaf=1, MSE 0.0096, success 0.652 | mlp: width=16, alpha=0.01, learning_rate_init=0.01, MSE 0.0001, success 0.956
+seed 5 (23.6 s): ridge_degree1: degree=1, alpha=0.01, MSE 0.1402, success 0.000 | ridge_cv: degree=5, alpha=0.01, MSE 0.0487, success 0.000 | rf: max_depth=None, min_samples_leaf=1, MSE 0.0097, success 0.552 | mlp: width=64, alpha=0.0001, learning_rate_init=0.01, MSE 0.0018, success 0.996
+seed 6 (24.4 s): ridge_degree1: degree=1, alpha=0.01, MSE 0.1458, success 0.000 | ridge_cv: degree=5, alpha=0.01, MSE 0.0415, success 0.000 | rf: max_depth=None, min_samples_leaf=1, MSE 0.0194, success 0.000 | mlp: width=64, alpha=0.0001, learning_rate_init=0.001, MSE 0.0005, success 0.958
+seed 7 (23.3 s): ridge_degree1: degree=1, alpha=0.01, MSE 0.1383, success 0.000 | ridge_cv: degree=5, alpha=0.01, MSE 0.0530, success 0.000 | rf: max_depth=None, min_samples_leaf=1, MSE 0.0166, success 0.772 | mlp: width=16, alpha=0.01, learning_rate_init=0.01, MSE 0.0002, success 0.956
+seed 8 (22.6 s): ridge_degree1: degree=1, alpha=0.01, MSE 0.1395, success 0.000 | ridge_cv: degree=5, alpha=0.01, MSE 0.0444, success 0.000 | rf: max_depth=None, min_samples_leaf=1, MSE 0.0102, success 0.000 | mlp: width=16, alpha=0.0001, learning_rate_init=0.01, MSE 0.0002, success 0.946
+seed 9 (21.9 s): ridge_degree1: degree=1, alpha=0.01, MSE 0.1441, success 0.000 | ridge_cv: degree=5, alpha=0.01, MSE 0.0418, success 0.000 | rf: max_depth=None, min_samples_leaf=1, MSE 0.0099, success 0.092 | mlp: width=16, alpha=0.01, learning_rate_init=0.01, MSE 0.0001, success 0.938
+ridge_degree1: test MSE 0.1408 +/- 0.0008 (SE over seeds), 95% boot 0.1395-0.1424 | success 0.000 +/- 0.000, 95% boot 0.000-0.000
+ridge_cv: test MSE 0.0465 +/- 0.0016 (SE over seeds), 95% boot 0.0437-0.0495 | success 0.000 +/- 0.000, 95% boot 0.000-0.000
+rf: test MSE 0.0125 +/- 0.0010 (SE over seeds), 95% boot 0.0108-0.0147 | success 0.434 +/- 0.118, 95% boot 0.213-0.651
+mlp: test MSE 0.0004 +/- 0.0002 (SE over seeds), 95% boot 0.0001-0.0007 | success 0.959 +/- 0.005, 95% boot 0.951-0.969
+ridge_degree1 minus ridge_cv: MSE +0.0943 (paired 95% boot +0.0905 to +0.0981), success +0.000 (+0.000 to +0.000)
+rf minus ridge_cv: MSE -0.0340 (paired 95% boot -0.0371 to -0.0305), success +0.434 (+0.208 to +0.650)
+mlp minus ridge_cv: MSE -0.0462 (paired 95% boot -0.0492 to -0.0434), success +0.959 (+0.951 to +0.969)
+runtime 231.8 s (3.9 min)
