@@ -26,7 +26,9 @@ HERE = Path(__file__).parent
 KEYS = {"ridge_degree1": "RidgeOne", "ridge_cv": "RidgeCV", "rf": "RF", "mlp": "MLP"}
 LABELS = {"ridge_degree1": "Ridge, degree 1", "ridge_cv": "Ridge, CV-chosen", "rf": "Random forest",
           "mlp": "MLP, two hidden layers"}
-STYLE = {"ridge_degree1": ("C0", "o"), "ridge_cv": ("C3", "s"), "rf": ("C2", "^"), "mlp": ("C1", "D")}
+# MATLAB's default color order (R2014b+) and marker set, used for the figure.
+STYLE = {"ridge_degree1": ("#0072BD", "o"), "ridge_cv": ("#D95319", "s"), "rf": ("#EDB120", "^"),
+         "mlp": ("#7E2F8E", "d")}
 PER_METHOD = ("mse", "mseSE", "mseLo", "mseHi", "succ", "succSE", "succLo", "succHi", "cv", "cvmse")
 DIFF = ("dmse", "dmseLo", "dmseHi", "dsucc", "dsuccLo", "dsuccHi")
 DIFF_KEYS = ("RF", "MLP", "RidgeOne")
@@ -153,28 +155,41 @@ def build_macros(res, gym, mse_style="sig"):
 
 
 def figure(res, path):
-    """Test torque MSE (log x) against closed-loop success, one marker per method, 95% bootstrap bars."""
+    """Test torque MSE (log x) against closed-loop success, one marker per method, 95% bootstrap bars.
+    Drawn in the look of a MATLAB figure: boxed axes, ticks inside on all four sides, major grid,
+    Helvetica-like font, MATLAB's default colors, hollow markers with capped error bars, boxed legend."""
     S = res["summary"]
-    fig, ax = plt.subplots(figsize=(5.2, 3.6))
-    for m in KEYS:
-        if m not in S:
-            continue
-        v = S[m]
-        x, y = v["test_mse_mean"], 100 * v["success_mean"]
-        (lo, hi), (slo, shi) = v["test_mse_boot95"], v["success_boot95"]
-        c, mk = STYLE[m]
-        ax.errorbar(x, y, xerr=[[max(0.0, x - lo)], [max(0.0, hi - x)]],
-                    yerr=[[max(0.0, y - 100 * slo)], [max(0.0, 100 * shi - y)]],
-                    fmt=mk, color=c, ms=7, capsize=3, label=LABELS[m])
-    ax.set_xscale("log")
-    ax.set_ylim(-5, 105)
-    ax.set_xlabel("torque MSE (N$^2$ m$^2$)")
-    ax.set_ylabel("success rate (%)")
-    ax.legend(fontsize=8)
-    ax.grid(alpha=0.3, which="both")
-    fig.tight_layout()
-    fig.savefig(path, metadata={"Creator": None, "Producer": None})
-    plt.close(fig)
+    rc = {"font.family": "sans-serif", "font.sans-serif": ["Helvetica", "Arial", "DejaVu Sans"],
+          "font.size": 9, "axes.linewidth": 0.6, "axes.edgecolor": "k",
+          "xtick.direction": "in", "ytick.direction": "in", "xtick.top": True, "ytick.right": True,
+          "xtick.minor.visible": True, "xtick.major.size": 4, "xtick.minor.size": 2, "ytick.major.size": 4,
+          "grid.color": "0.85", "grid.linewidth": 0.5, "grid.linestyle": "-",
+          "legend.fancybox": False, "legend.edgecolor": "k", "legend.framealpha": 1.0}
+    with plt.rc_context(rc):
+        fig, ax = plt.subplots(figsize=(4.2, 2.9))
+        for m in KEYS:
+            if m not in S:
+                continue
+            v = S[m]
+            x, y = v["test_mse_mean"], 100 * v["success_mean"]
+            (lo, hi), (slo, shi) = v["test_mse_boot95"], v["success_boot95"]
+            c, mk = STYLE[m]
+            ax.errorbar(x, y, xerr=[[max(0.0, x - lo)], [max(0.0, hi - x)]],
+                        yerr=[[max(0.0, y - 100 * slo)], [max(0.0, 100 * shi - y)]],
+                        fmt=mk, color=c, mfc="none", mec=c, mew=1.2, ms=7, elinewidth=1.0,
+                        capsize=4, capthick=1.0, label=LABELS[m])
+        ax.set_xscale("log")
+        ax.set_xlim(1e-4, 1)
+        ax.set_ylim(-5, 105)
+        ax.set_yticks(range(0, 101, 20))
+        ax.set_xlabel("Test torque MSE (N$^2$m$^2$)")
+        ax.set_ylabel("Closed-loop success rate (%)")
+        ax.grid(True, which="major")
+        ax.set_axisbelow(True)
+        ax.legend(loc="upper right", fontsize=8, borderpad=0.5)
+        fig.tight_layout()
+        fig.savefig(path, metadata={"Creator": None, "Producer": None})
+        plt.close(fig)
 
 
 def write(results_dir, paper_dir, check_gym_path, mse_style="sig"):
