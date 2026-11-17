@@ -21,6 +21,7 @@ import matplotlib
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
+from matplotlib.lines import Line2D  # noqa: E402
 
 HERE = Path(__file__).parent
 KEYS = {"ridge_degree1": "RidgeOne", "ridge_cv": "RidgeCV", "rf": "RF", "mlp": "MLP"}
@@ -167,6 +168,7 @@ def figure(res, path):
           "legend.fancybox": False, "legend.edgecolor": "k", "legend.framealpha": 1.0}
     with plt.rc_context(rc):
         fig, ax = plt.subplots(figsize=(4.2, 2.9))
+        handles = []
         for m in KEYS:
             if m not in S:
                 continue
@@ -177,7 +179,10 @@ def figure(res, path):
             ax.errorbar(x, y, xerr=[[max(0.0, x - lo)], [max(0.0, hi - x)]],
                         yerr=[[max(0.0, y - 100 * slo)], [max(0.0, 100 * shi - y)]],
                         fmt=mk, color=c, mfc="none", mec=c, mew=1.2, ms=7, elinewidth=1.0,
-                        capsize=4, capthick=1.0, label=LABELS[m])
+                        capsize=4, capthick=1.0)
+            # Legend symbol: the marker alone (an errorbar handle would also draw both bars and caps).
+            handles.append(Line2D([], [], ls="none", marker=mk, mfc="none", mec=c, mew=1.2, ms=7,
+                                  label=LABELS[m]))
         ax.set_xscale("log")
         ax.set_xlim(1e-4, 1)
         ax.set_ylim(-5, 105)
@@ -186,7 +191,7 @@ def figure(res, path):
         ax.set_ylabel("Closed-loop success rate (%)")
         ax.grid(True, which="major")
         ax.set_axisbelow(True)
-        ax.legend(loc="upper right", fontsize=8, borderpad=0.5)
+        ax.legend(handles=handles, loc="upper right", fontsize=8, borderpad=0.5)
         fig.tight_layout()
         fig.savefig(path, metadata={"Creator": None, "Producer": None})
         plt.close(fig)
