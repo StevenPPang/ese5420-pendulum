@@ -21,15 +21,13 @@ import matplotlib
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
-from matplotlib.lines import Line2D  # noqa: E402
 
 HERE = Path(__file__).parent
 KEYS = {"ridge_degree1": "RidgeOne", "ridge_cv": "RidgeCV", "rf": "RF", "mlp": "MLP"}
 LABELS = {"ridge_degree1": "Ridge, degree 1", "ridge_cv": "Ridge, CV-chosen", "rf": "Random forest",
           "mlp": "MLP, two hidden layers"}
-# MATLAB's default color order (R2014b+) and marker set, used for the figure.
-STYLE = {"ridge_degree1": ("#0072BD", "o"), "ridge_cv": ("#D95319", "s"), "rf": ("#EDB120", "^"),
-         "mlp": ("#7E2F8E", "d")}
+# One color per method (the blue, green and dark red of the lecture slides, plus orange).
+STYLE = {"ridge_degree1": "#D9822B", "ridge_cv": "#9B0D14", "rf": "#1B7A3E", "mlp": "#2E6DB4"}
 PER_METHOD = ("mse", "mseSE", "mseLo", "mseHi", "succ", "succSE", "succLo", "succHi", "cv", "cvmse")
 DIFF = ("dmse", "dmseLo", "dmseHi", "dsucc", "dsuccLo", "dsuccHi")
 DIFF_KEYS = ("RF", "MLP", "RidgeOne")
@@ -156,46 +154,48 @@ def build_macros(res, gym, mse_style="sig"):
 
 
 def figure(res, path):
-    """Test torque MSE (log x) against closed-loop success, one marker per method, 95% bootstrap bars.
-    Drawn in the look of a MATLAB figure: boxed axes, ticks inside on all four sides, major grid,
-    Helvetica-like font, MATLAB's default colors, hollow markers with capped error bars, boxed legend."""
+    """Test torque MSE (log x) against closed-loop success, one point per method, 95% bootstrap bars.
+    Drawn in the style of the course lecture slides: open axes (left and bottom only) ending in arrowheads,
+    gray axes and tick labels, no grid, filled markers on thick capped error bars, and each method named
+    next to its point instead of in a legend."""
     S = res["summary"]
-    rc = {"font.family": "sans-serif", "font.sans-serif": ["Helvetica", "Arial", "DejaVu Sans"],
-          "font.size": 9, "axes.linewidth": 0.6, "axes.edgecolor": "k",
-          "xtick.direction": "in", "ytick.direction": "in", "xtick.top": True, "ytick.right": True,
-          "xtick.minor.visible": True, "xtick.major.size": 4, "xtick.minor.size": 2, "ytick.major.size": 4,
-          "grid.color": "0.85", "grid.linewidth": 0.5, "grid.linestyle": "-",
-          "legend.fancybox": False, "legend.edgecolor": "k", "legend.framealpha": 1.0}
+    gray = "#555555"
+    rc = {"font.family": "sans-serif", "font.sans-serif": ["DejaVu Sans"], "font.size": 9,
+          "axes.edgecolor": gray, "axes.linewidth": 1.0, "axes.labelcolor": "#333333",
+          "axes.spines.top": False, "axes.spines.right": False, "axes.grid": False,
+          "xtick.color": gray, "ytick.color": gray, "xtick.direction": "out", "ytick.direction": "out",
+          "xtick.major.size": 4, "ytick.major.size": 4, "xtick.minor.size": 0, "xtick.minor.width": 0}
+    # Where each name goes: anchor ("point" or the right end of the MSE bar), offset in points, alignment.
+    place = {"ridge_degree1": ("point", (0, 22), "center"), "ridge_cv": ("point", (-7, 9), "right"),
+             "rf": ("bar", (8, 0), "left"), "mlp": ("bar", (8, 0), "left")}
     with plt.rc_context(rc):
         fig, ax = plt.subplots(figsize=(4.2, 2.9))
-        handles = []
         for m in KEYS:
             if m not in S:
                 continue
             v = S[m]
             x, y = v["test_mse_mean"], 100 * v["success_mean"]
             (lo, hi), (slo, shi) = v["test_mse_boot95"], v["success_boot95"]
-            c, mk = STYLE[m]
+            c = STYLE[m]
             ax.errorbar(x, y, xerr=[[max(0.0, x - lo)], [max(0.0, hi - x)]],
                         yerr=[[max(0.0, y - 100 * slo)], [max(0.0, 100 * shi - y)]],
-                        fmt=mk, color=c, mfc="none", mec=c, mew=1.2, ms=7, elinewidth=1.0,
-                        capsize=4, capthick=1.0)
-            # Legend symbol: the marker alone (an errorbar handle would also draw both bars and caps).
-            handles.append(Line2D([], [], ls="none", marker=mk, mfc="none", mec=c, mew=1.2, ms=7,
-                                  label=LABELS[m]))
+                        fmt="o", color=c, ms=6, elinewidth=2.0, capsize=5, capthick=2.0, zorder=3)
+            anchor, (dx, dy), ha = place[m]
+            ax.annotate(LABELS[m], (max(x, hi) if anchor == "bar" else x, y), xytext=(dx, dy),
+                        textcoords="offset points", ha=ha, va="center", color=c, fontsize=8.5)
         ax.set_xscale("log")
-        ax.set_xlim(1e-4, 1)
-        ax.set_ylim(-5, 105)
+        ax.set_xlim(1e-4, 2)
+        ax.set_ylim(-5, 110)
         ax.set_yticks(range(0, 101, 20))
+        ax.set_xticks([1e-4, 1e-3, 1e-2, 1e-1, 1])
         ax.set_xlabel("Test torque MSE (N$^2$m$^2$)")
         ax.set_ylabel("Closed-loop success rate (%)")
-        ax.grid(True, which="major")
-        ax.set_axisbelow(True)
-        ax.legend(handles=handles, loc="upper right", fontsize=8, borderpad=0.5)
+        # Arrowheads at the ends of the two axes, as on the slides.
+        ax.plot(1, 0, ">", color=gray, ms=5, transform=ax.transAxes, clip_on=False)
+        ax.plot(0, 1, "^", color=gray, ms=5, transform=ax.transAxes, clip_on=False)
         fig.tight_layout()
         fig.savefig(path, metadata={"Creator": None, "Producer": None})
         plt.close(fig)
-
 
 def write(results_dir, paper_dir, check_gym_path, mse_style="sig"):
     """Write numbers.tex and fig_prelim.pdf; return the list of interface macros left undefined."""
