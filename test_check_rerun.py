@@ -15,6 +15,16 @@ import check_rerun as cr
 
 HERE = Path(__file__).parent
 STARTED = "2026-01-01T00:00:00-05:00"
+# Hashes of sizes_points.csv in the committed paper/fig_facts.json and in that file after a correct rerun (27 Nov
+# 2026). The points file has a `seconds` column, so its hash changes with every run.
+COMMITTED_SHA = "2edd022d26f72e381fd1c26752fb56a0ae52c7074a421d9a9d4191cc472ea6de"
+COMMITTED_SHA_LF = "8267614825a293f484f271db413f8f953f595c8e53faeb63dd0e1b047b710f38"
+RERUN_SHA = "de0e59c459f9aa08a1360df80ae021bca4e4359d5b83da7c24fb2c9432a069f5"
+RERUN_HASHES = {("input", "sha256"): RERUN_SHA,
+                ("input", "sha256_lf"): "f23a9046fec293a7937d4535c411cf3ca1ab0b715daef890a6a8440a29c73e9f",
+                ("input", "sha256_crlf"): RERUN_SHA,
+                ("relation_json", "input_sha256_in_relation_json"): RERUN_SHA}
+FIG_FACTS_HASHES = "input/sha256, input/sha256_crlf, input/sha256_lf, relation_json/input_sha256_in_relation_json"
 NEW_FILES = ["sizes_points.csv", "sizes_cv_table.csv", "sizes.json", "sizes_margins.npz",
              "pilot_ridge_grid_first.csv", "pilot_ridge_grid.csv", "relation.json", "relation_table.csv",
              "summary_by_size.csv", "fig_facts.json"]
@@ -26,10 +36,14 @@ STAND_INS = {
     "check_gym.json": {"expert_success_fraction_uniform_starts": 0.64},
     "sizes.json": {"settings": {"started": STARTED, "master_seed": 20261109},
                    "expert_acceptance": {"total": {"draws": 200000, "accepted": 128555}},
-                   "training_sets": [{"size": 10, "seed": 0, "accepted": 2572}], "runtime_s": 1882.1},
+                   "training_sets": [{"size": 10, "seed": 0, "accepted": 2572}], "expert_success": {"0.1": 0.964},
+                   "runtime_s": 1882.1},
     "relation.json": {"settings": {"started": STARTED, "input_sha256": "ab" * 32},
                       "confirmatory": {"K1": [{"value": -0.8398732552124373, "n_points": 160}]}},
-    "fig_facts.json": {"key_figure": {"n_points": 250, "n_zero_success": 101, "x_range": [0.0001, 0.2854]}},
+    "fig_facts.json": {"input": {"file": "sizes_points.csv", "sha256": COMMITTED_SHA, "sha256_lf": COMMITTED_SHA_LF,
+                                 "sha256_crlf": COMMITTED_SHA, "n_rows": 250},
+                       "key_figure": {"n_points": 250, "n_zero_success": 101, "x_range": [0.0001, 0.2854]},
+                       "relation_json": {"input_sha256_in_relation_json": COMMITTED_SHA, "same_input": True}},
     "per_seed.csv": [["seed", "test_mse", "success"], ["0", "0.0465", "0.0"], ["1", "0.0470", "0.0"]],
     "cv_table.csv": [["degree", "alpha", "cv_mse"], ["5", "0.01", "0.047"], ["5", "10.0", "0.052"]],
     "compare_per_seed.csv": [["seed", "rf_test_mse", "seconds_cv", "seconds_total"], ["0", "0.0125", "20.5", "23.1"]],
@@ -171,6 +185,16 @@ def change_npz(p, name="m_omega", index=(1, 2), factor=1.001):
     return old, float(arrays[name][index])
 
 
+def as_rerun(p):
+    """Put the input hashes of the real rerun into the fig_facts.json at `p`, written as make_figures.py writes it."""
+    obj = json.loads(p.read_text(encoding="utf-8"))
+    for (block, key), value in RERUN_HASHES.items():
+        assert key in obj[block], (block, key)
+        obj[block][key] = value
+    p.write_text(json.dumps(obj, indent=2) + "\n", encoding="utf-8")
+    return obj
+
+
 def test_identical_copies_match(dirs):
     n_bad, lines = run(dirs)
     assert n_bad == 0
@@ -300,3 +324,51 @@ def test_largest_difference_is_right_for_a_planted_change(dirs):
     assert line.strip().startswith(f"largest relative difference {r:.2e} at row {i_rf} (")
     assert "model=rf" in line and line.split(")")[-2:][-1].startswith(" test_mse:")
     assert f"{r:.2e}" == "9.90e-03"
+
+
+def test_rerun_with_new_input_hashes_matches(dirs):
+    """The real pair: a correct rerun's fig_facts.json differs from the committed one only in four input hashes."""
+    as_rerun(dirs[3] / "fig_facts.json")
+    n_bad, out = run(dirs)
+    assert n_bad == 0, out
+    assert any(s.startswith("fig_facts.json ") and s.endswith("  same") for s in out), out
+    assert sum(s.endswith("  same") for s in out) == 18
+    assert out[-1] == "RERUN MATCHES THE COMMITTED RUN"
+    assert cr.main([str(dirs[0]), str(dirs[1]), "--paper-old", str(dirs[2]), "--paper-new", str(dirs[3])]) == 0
+
+
+def test_changed_count_in_fig_facts_still_differs(dirs):
+    """Only the hashes are ignored: a count next to them in the same block is still compared."""
+    p = dirs[3] / "fig_facts.json"
+    obj = as_rerun(p)
+    n_rows = obj["input"]["n_rows"]
+    obj["input"]["n_rows"] = n_rows - 1
+    p.write_text(json.dumps(obj, indent=2) + "\n", encoding="utf-8")
+    n_bad, out = run(dirs)
+    assert n_bad == 1, out
+    assert out[-1] == "RERUN DIFFERS: 1 file(s)"
+    assert any(s.startswith("fig_facts.json ") and "1 value(s) differ" in s for s in out), out
+    assert any(s.strip() == f"/input/n_rows: {n_rows}  ->  {n_rows - 1}" for s in out), out
+    assert cr.main([str(dirs[0]), str(dirs[1]), "--paper-old", str(dirs[2]), "--paper-new", str(dirs[3])]) == 1
+
+
+def test_ignored_line_names_the_input_hashes(dirs):
+    as_rerun(dirs[3] / "fig_facts.json")
+    n_bad, out = run(dirs)
+    ignored = next(s for s in out if s.startswith("Ignored"))
+    assert ignored.startswith("Ignored (timing and input hashes, relative tolerance 1e-09 for numbers): ")
+    assert ignored.endswith("; fig_facts.json: " + FIG_FACTS_HASHES)
+    assert "; relation.json: settings/input_sha256, settings/started;" in ignored
+
+
+def test_input_hash_stored_by_another_result_file_is_ignored(dirs):
+    """The rule goes by name, not by file: a hash that a result file stores later is ignored and named."""
+    for folder, value in ((dirs[0], COMMITTED_SHA), (dirs[1], RERUN_SHA)):
+        p = folder / "sizes.json"
+        obj = json.loads(p.read_text(encoding="utf-8"))
+        obj["settings"]["points_sha256"] = value
+        p.write_text(json.dumps(obj, indent=2), encoding="utf-8")
+    n_bad, out = run(dirs)
+    assert n_bad == 0, out
+    ignored = next(s for s in out if s.startswith("Ignored"))
+    assert "sizes.json: runtime_s, settings/points_sha256, settings/started;" in ignored

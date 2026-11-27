@@ -48,8 +48,8 @@ model) and `results/sizes_points.csv` (one row per fitted model).
 | `test_relation.py` | 20 tests of the relation analysis on generated data, plus one check against the committed size-40 per-seed values |
 | `test_figures.py` | 10 checks of `make_figures.py` on the real result files and on a reduced copy (2 training sets, 2 sizes) |
 | `compare_results.py` | Compares two `results.json` files with a relative tolerance |
-| `check_rerun.py` | Checks a whole rerun (every result file in `results/`, `paper/numbers.tex` and `paper/fig_facts.json`) against the committed files, ignoring timing fields |
-| `test_check_rerun.py` | 17 tests for `check_rerun.py` |
+| `check_rerun.py` | Checks a whole rerun (every result file in `results/`, `paper/numbers.tex` and `paper/fig_facts.json`) against the committed files, ignoring timing fields and input hashes |
+| `test_check_rerun.py` | 21 tests for `check_rerun.py` |
 | `results/` | Baseline run: `check_gym.json`, `results.json`, `per_seed.csv`, `cv_table.csv`, `run_log.txt`; comparison run: `compare.json`, `compare_per_seed.csv`, `compare_cv_table.csv`, `compare_log.txt`; size run, pilot and relation analysis: see "What the files are" below |
 | `paper/numbers.tex` | LaTeX macros with every number the early draft quotes |
 | `paper/fig_prelim.pdf` | Preliminary figure for the early draft |
@@ -57,7 +57,7 @@ model) and `results/sizes_points.csv` (one row per fitted model).
 | `paper/fig_facts.json` | Every count and range a figure caption needs, written by `make_figures.py` |
 | `baseline.txt`, `baseline.png` | The baseline write-up and its figure (A: MSE vs success; B: CV curve) |
 
-The six test files hold 11 + 14 + 35 + 20 + 10 + 17 = 107 tests; step 4 runs them all.
+The six test files hold 11 + 14 + 35 + 20 + 10 + 21 = 111 tests; step 4 runs them all.
 
 ## Run it
 Tested with Python 3.14.5 on Windows 11; package versions are pinned in `requirements.txt`, which also pins pandas
@@ -116,7 +116,7 @@ What each step prints when all is well, and how long it took in my last full ses
 2. pip's install messages, ending with `Successfully installed ...`.
 3. Copies `results/` to `results_committed/` and `paper/` to `paper_committed/`; prints nothing.
 4. All six test files, with the committed size-40 reproduction on all ten seeds (`SIZES_ALL_SEEDS=1`). The last
-   line is `107 passed in 483.91s (0:08:03)`; the step took 485 s.
+   line is `111 passed`; about 8 minutes.
 5. The Gymnasium check as JSON, ending with `"expert_success_fraction_se": 0.005366563145999495` and `}`;
    writes `results/check_gym.json`.
 6. The baseline lines (test sets, one line per seed, summary per method, expert gain, diagnostics), ending with
@@ -168,23 +168,24 @@ What each step prints when all is well, and how long it took in my last full ses
     summary_by_size.csv         same
     numbers.tex                 same
     fig_facts.json              same
-    Ignored (timing, relative tolerance 1e-09 for numbers): results.json: runtime_s; compare.json: per_seed[*]/seconds_cv, per_seed[*]/seconds_total, runtime_s, settings/started; compare_per_seed.csv: seconds_cv, seconds_total; sizes_points.csv: seconds; sizes.json: runtime_s, settings/started; relation.json: settings/input_sha256, settings/started; numbers.tex: \runtimeMin
+    Ignored (timing and input hashes, relative tolerance 1e-09 for numbers): results.json: runtime_s; compare.json: per_seed[*]/seconds_cv, per_seed[*]/seconds_total, runtime_s, settings/started; compare_per_seed.csv: seconds_cv, seconds_total; sizes_points.csv: seconds; sizes.json: runtime_s, settings/started; relation.json: settings/input_sha256, settings/started; numbers.tex: \runtimeMin; fig_facts.json: input/sha256, input/sha256_crlf, input/sha256_lf, relation_json/input_sha256_in_relation_json
     RERUN MATCHES THE COMMITTED RUN
     ```
-    and exits with code 0. In my last session I ran this check on that session's files against the files of a
-    previous full run, not against `results_committed/`. The first 17 lines were `same` and the `Ignored` line was
-    the one above. `fig_facts.json` was reported `MISSING`, because that previous run had no figure facts, so the
-    last line was `RERUN DIFFERS: 1 file(s)`. A correct rerun against the committed files does not print this.
+    and exits with code 0. The steps were walked in a fresh clone on 27 Nov 2026 and ended in the verdict line
+    above.
 
 `check_rerun.py` compares every computed value: numbers in the JSON files and CSVs within a relative tolerance of
 1e-9 (raw floats may differ in the last digits), the arrays `m_theta` and `m_omega` of `sizes_margins.npz`
 element by element with the same tolerance (by value, not by file hash, because the zip container stores write
-times), all other values and every `\newcommand` value in `numbers.tex` exactly. It ignores only timing: the JSON
-keys `runtime_s`, `started` and any key starting with `seconds`, the CSV columns starting with `seconds` (`seconds`
+times), all other values and every `\newcommand` value in `numbers.tex` exactly. It ignores timing and input hashes. Timing: the
+JSON keys `runtime_s`, `started` and any key starting with `seconds`, the CSV columns starting with `seconds` (`seconds`
 in `sizes_points.csv`, `seconds_cv` and `seconds_total` in `compare_per_seed.csv`), the macro `\runtimeMin` and the
-comment lines of `numbers.tex`. It also ignores `settings/input_sha256` in `relation.json`: that is the hash of
-`sizes_points.csv`, which changes with every run because of the `seconds` column; `sizes_points.csv` itself is
-compared cell by cell. Log files are not compared. A file missing on either side is reported as `MISSING` with
+comment lines of `numbers.tex`. Input hashes: every JSON key and CSV
+column whose name contains `sha256`, in every file, so a hash that a later result file stores is ignored too and
+is named in the `Ignored` line. In the committed files these are `settings/input_sha256` in `relation.json` and
+`input/sha256`, `input/sha256_lf`, `input/sha256_crlf` and `relation_json/input_sha256_in_relation_json` in
+`fig_facts.json`, all hashes of `sizes_points.csv`, which changes with every run because of the `seconds` column;
+`sizes_points.csv` itself is compared cell by cell. Log files are not compared. A file missing on either side is reported as `MISSING` with
 its path and counts as a difference. If anything else differs, the file's line shows how many values differ, the
 first five (old -> new) and the largest relative difference, |old - new| / max(|old|, |new|), with its place (for
 a CSV: the row, its key columns such as size, seed and model, and the column). The last line is then

@@ -12,9 +12,11 @@ paper folders are given, paper/numbers.tex and paper/fig_facts.json:
     hash (the zip container stores write times);
   numbers.tex: the \\newcommand values exactly.
 Ignored: timing fields (JSON keys runtime_s, started and any key starting with "seconds"; CSV columns starting
-with "seconds"; the macro \\runtimeMin and the comment lines of numbers.tex) and the key input_sha256 of
-relation.json (the hash of sizes_points.csv, whose seconds column changes with every run; sizes_points.csv itself
-is compared cell by cell). Log files are not compared. A file missing on either side counts as a difference.
+with "seconds"; the macro \\runtimeMin and the comment lines of numbers.tex) and input hashes:
+every JSON key and CSV column whose name contains "sha256" (is_input_hash), in every file compared. These are
+hashes of sizes_points.csv (settings/input_sha256 in relation.json; input/sha256, input/sha256_lf,
+input/sha256_crlf and relation_json/input_sha256_in_relation_json in fig_facts.json), whose seconds column
+changes with every run; sizes_points.csv itself is compared cell by cell. Log files are not compared. A file missing on either side counts as a difference.
 Prints one line per file ("same", "MISSING: ..." or the number of differing values with the first five and the
 largest relative difference |old - new| / max(|old|, |new|) with its place), then the ignored fields, and a last
 line "RERUN MATCHES THE COMMITTED RUN" (exit code 0) or "RERUN DIFFERS: n file(s)" (exit code 1).
@@ -37,7 +39,6 @@ PAPER_FILES = ["numbers.tex", "fig_facts.json"]
 JSON_FILES = [f for f in RESULT_FILES if f.endswith(".json")]
 CSV_FILES = [f for f in RESULT_FILES if f.endswith(".csv")]
 NPZ_FILES = [f for f in RESULT_FILES if f.endswith(".npz")]
-EXTRA_IGNORED = {"relation.json": ("input_sha256",)}
 IGNORED_MACROS = {"runtimeMin"}
 KEY_COLUMNS = ("size", "seed", "model", "family", "setting", "level", "kind", "name", "variable",
                "predictor", "degree", "alpha")
@@ -47,6 +48,21 @@ MACRO = re.compile(r"^\\newcommand\{\\([A-Za-z]+)\}\{(.*)\}\s*$")
 
 def is_timing_key(k):
     return k in ("runtime_s", "started") or k.startswith("seconds")
+
+
+def is_input_hash(k):
+    """True for a stored hash of an input file: any JSON key or CSV column whose name contains "sha256".
+
+    The rule goes by name, in every file compared, so a hash that a later result file stores is ignored too and
+    is named in the Ignored line. Such a hash changes with every run when the hashed file holds a timing column
+    (sizes_points.csv has `seconds`); the hashed file itself is compared value by value.
+    """
+    return "sha256" in k
+
+
+def is_ignored(k):
+    """Timing fields and input hashes: left out of the comparison and listed in the Ignored line."""
+    return is_timing_key(k) or is_input_hash(k)
 
 
 def is_number(x):
@@ -66,23 +82,23 @@ def rel_diff(a, b):
     return abs(a - b) / max(abs(a), abs(b))
 
 
-def walk(a, b, tol, path, ignored, extra=()):
+def walk(a, b, tol, path, ignored):
     """Yield (path, old, new) for every value that differs; add ignored paths to `ignored`."""
     if isinstance(a, dict) and isinstance(b, dict):
         for k in sorted(set(a) | set(b)):
             p = f"{path}/{k}"
-            if is_timing_key(k) or k in extra:
+            if is_ignored(k):
                 ignored.add(re.sub(r"\[\d+\]", "[*]", p.lstrip("/")))
             elif k not in a or k not in b:
                 yield p, a.get(k, "<missing>"), b.get(k, "<missing>")
             else:
-                yield from walk(a[k], b[k], tol, p, ignored, extra)
+                yield from walk(a[k], b[k], tol, p, ignored)
     elif isinstance(a, list) and isinstance(b, list):
         if len(a) != len(b):
             yield path, f"<{len(a)} items>", f"<{len(b)} items>"
         else:
             for i, (x, y) in enumerate(zip(a, b)):
-                yield from walk(x, y, tol, f"{path}[{i}]", ignored, extra)
+                yield from walk(x, y, tol, f"{path}[{i}]", ignored)
     elif is_number(a) and is_number(b):
         if not close(a, b, tol):
             yield path, a, b
@@ -104,10 +120,10 @@ def cell(s):
     return s
 
 
-def diff_json(old, new, tol, ignored, extra=()):
+def diff_json(old, new, tol, ignored):
     a = json.loads(old.read_text(encoding="utf-8"))
     b = json.loads(new.read_text(encoding="utf-8"))
-    return list(walk(a, b, tol, "", ignored, extra))
+    return list(walk(a, b, tol, "", ignored))
 
 
 def diff_csv(old, new, tol, ignored, labels=None):
@@ -121,7 +137,7 @@ def diff_csv(old, new, tol, ignored, labels=None):
     if ra[0] != rb[0]:
         return [("columns", ",".join(ra[0]), ",".join(rb[0]))]
     cols = ra[0]
-    ignored.update(c for c in cols if c.startswith("seconds"))
+    ignored.update(c for c in cols if c.startswith("seconds") or is_input_hash(c))
     keys = [j for j, c in enumerate(cols) if c in KEY_COLUMNS]
     out = []
     if len(ra) != len(rb):
@@ -132,7 +148,7 @@ def diff_csv(old, new, tol, ignored, labels=None):
             continue
         n_before = len(out)
         for c, u, v in zip(cols, x, y):
-            if c.startswith("seconds"):
+            if c.startswith("seconds") or is_input_hash(c):
                 continue
             out.extend((f"row {i} {c}{p}", s, t) for p, s, t in walk(cell(u), cell(v), tol, "", set()))
         if labels is not None and len(out) > n_before and keys:
@@ -192,7 +208,7 @@ def diff_tex(old, new, tol, ignored):
 def diff_file(name, old, new, tol, ignored, labels):
     """Differences of one file, by its kind."""
     if name.endswith(".json"):
-        return diff_json(old, new, tol, ignored, EXTRA_IGNORED.get(name, ()))
+        return diff_json(old, new, tol, ignored)
     if name.endswith(".csv"):
         return diff_csv(old, new, tol, ignored, labels)
     if name.endswith(".npz"):
@@ -253,7 +269,7 @@ def check(old_dir, new_dir, paper_old=None, paper_new=None, tol=1e-9, out=print,
         for p, x, y in diffs[:MAX_SHOWN]:
             out(f"    {p}: {x}  ->  {y}")
         out("    " + largest(diffs, labels))
-    out(f"Ignored (timing, relative tolerance {tol:g} for numbers): " + ("; ".join(ignored_all) or "none"))
+    out(f"Ignored (timing and input hashes, relative tolerance {tol:g} for numbers): " + ("; ".join(ignored_all) or "none"))
     out("RERUN MATCHES THE COMMITTED RUN" if n_bad == 0 else f"RERUN DIFFERS: {n_bad} file(s)")
     return n_bad
 
