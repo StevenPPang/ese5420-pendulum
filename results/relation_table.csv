@@ -1,0 +1,442 @@
+level,model,size,predictor,n_points,rho,lo,hi,share_undefined,label,statistic,description,sizes_used,reading
+b_overall_without_size40,four_models_of_proposal,all_except_40,test_mse,160,-0.8398732552124373,-0.8625284074963668,-0.8151640163366906,0.0,confirmatory,K1,"rank correlation of test MSE with success over all sizes except 40, four models of the proposal (level b)",10;20;80;160,
+d_mean_over_sizes,rf,mean,test_mse,30,-0.09316079665883503,-0.48415064155782334,0.324750394874394,0.001,confirmatory,K2,"the forest's mean over sizes 10, 20, 80, 160 of its per-size rank correlation of test MSE with success (level d), over the sizes where that correlation is defined and estimable",20;80;160,
+b_overall_without_size40,four_models_of_proposal,all_except_40,D: test_mse vs near_mse,160,-0.09233374281021045,-0.15382881356280603,-0.038256268108459404,0.0,confirmatory,K3,"D = rho(test_mse, success) - rho(near_mse, success) over all sizes except 40, four models of the proposal (level b); D > 0: near_mse orders success better",10;20;80;160,test MSE better
+b_overall_without_size40,four_models_of_proposal,all_except_40,D: test_mse vs gain_error,160,-0.06130740867135043,-0.11313117536773225,-0.015294590048834185,0.0,confirmatory,K3,"D = rho(test_mse, success) - rho(gain_error, success) over all sizes except 40, four models of the proposal (level b); D > 0: gain_error orders success better",10;20;80;160,test MSE better
+d_mean_over_sizes,rf,mean,D: test_mse vs near_mse,30,0.30378798507807936,-0.24687575277677712,0.7929120723311819,0.001,confirmatory,K4,"D = rho(test_mse, success) - rho(near_mse, success) at the forest's mean of level d over sizes 10, 20, 80, 160, over the sizes where both correlations are defined and estimable; D > 0: near_mse orders success better",20;80;160,tie
+d_mean_over_sizes,rf,mean,D: test_mse vs gain_error,30,0.23264845119085054,-0.362484543328091,0.77915677694237,0.001,confirmatory,K4,"D = rho(test_mse, success) - rho(gain_error, success) at the forest's mean of level d over sizes 10, 20, 80, 160, over the sizes where both correlations are defined and estimable; D > 0: gain_error orders success better",20;80;160,tie
+a_overall,four_models_of_proposal,all,test_mse,200,-0.8433948852820178,-0.8636207844373773,-0.8213275811824047,0.0,exploratory,,,,
+a_overall,all_five_models,all,test_mse,250,-0.7708665093813967,-0.8249621765883838,-0.7147853081356383,0.0,exploratory,,,,
+b_overall_without_size40,four_models_of_proposal,all_except_40,test_mse,160,-0.8398732552124373,-0.8625284074963668,-0.8151640163366906,0.0,confirmatory (same as K1),,,,
+b_overall_without_size40,all_five_models,all_except_40,test_mse,200,-0.7619277521407649,-0.8267513675466416,-0.6942146179147528,0.0,exploratory,,,,
+c_within_model_sizes_pooled,ridge_degree1,pooled,test_mse,50,undefined,undefined,undefined,1.0,exploratory,,,,
+c_within_model_sizes_pooled,ridge_cv,pooled,test_mse,50,0.21283738523596565,not estimable,not estimable,0.3539,exploratory,,,,
+c_within_model_sizes_pooled,ridge_wide,pooled,test_mse,50,-0.3157877776517601,-0.6206364501581119,-0.03920795306012321,0.0,exploratory,,,,
+c_within_model_sizes_pooled,rf,pooled,test_mse,50,-0.7638165083540396,-0.8558726393556793,-0.6496247960198552,0.0,exploratory,,,,
+c_within_model_sizes_pooled,mlp,pooled,test_mse,50,0.08832724664100818,-0.21202447835705648,0.41620039255793995,0.0,exploratory,,,,
+d_within_model_by_size,ridge_degree1,10,test_mse,10,undefined,undefined,undefined,1.0,exploratory,,,,
+d_within_model_by_size,ridge_degree1,20,test_mse,10,undefined,undefined,undefined,1.0,exploratory,,,,
+d_within_model_by_size,ridge_degree1,40,test_mse,10,undefined,undefined,undefined,1.0,exploratory,,,,
+d_within_model_by_size,ridge_degree1,80,test_mse,10,undefined,undefined,undefined,1.0,exploratory,,,,
+d_within_model_by_size,ridge_degree1,160,test_mse,10,undefined,undefined,undefined,1.0,exploratory,,,,
+d_within_model_by_size,ridge_cv,10,test_mse,10,0.17407765595569785,not estimable,not estimable,0.3539,exploratory,,,,
+d_within_model_by_size,ridge_cv,20,test_mse,10,undefined,undefined,undefined,1.0,exploratory,,,,
+d_within_model_by_size,ridge_cv,40,test_mse,10,undefined,undefined,undefined,1.0,exploratory,,,,
+d_within_model_by_size,ridge_cv,80,test_mse,10,undefined,undefined,undefined,1.0,exploratory,,,,
+d_within_model_by_size,ridge_cv,160,test_mse,10,undefined,undefined,undefined,1.0,exploratory,,,,
+d_within_model_by_size,ridge_wide,10,test_mse,10,0.8636419272102982,0.5353729576861873,0.9682458365518543,0.0066,exploratory,,,,
+d_within_model_by_size,ridge_wide,20,test_mse,10,0.5222329678670935,not estimable,not estimable,0.3444,exploratory,,,,
+d_within_model_by_size,ridge_wide,40,test_mse,10,-0.3802900433847583,-0.8126360553720011,0.7093269021319086,0.0333,exploratory,,,,
+d_within_model_by_size,ridge_wide,80,test_mse,10,-0.012158110873601292,-0.7238693653253022,0.7913342168101654,0.0,exploratory,,,,
+d_within_model_by_size,ridge_wide,160,test_mse,10,-0.21212121212121213,-0.8888888888888888,0.558543019480518,0.0,exploratory,,,,
+d_within_model_by_size,rf,10,test_mse,10,-0.5449492609130661,not estimable,not estimable,0.1108,exploratory,,,,
+d_within_model_by_size,rf,20,test_mse,10,0.20041753698892312,-0.5723270440251572,0.8670224197827971,0.001,exploratory,,,,
+d_within_model_by_size,rf,40,test_mse,10,-0.07976060548818034,-0.7559636535291454,0.6500403225806446,0.0,exploratory,,,,
+d_within_model_by_size,rf,80,test_mse,10,-0.296969696969697,-0.8509316770186336,0.4936708860759494,0.0,exploratory,,,,
+d_within_model_by_size,rf,160,test_mse,10,-0.18293022999573125,-0.8372139226732203,0.5180433319700809,0.0,exploratory,,,,
+d_within_model_by_size,mlp,10,test_mse,10,-0.40606060606060607,-0.8395061728395061,0.4,0.0,exploratory,,,,
+d_within_model_by_size,mlp,20,test_mse,10,-0.25000464766083275,-0.8987341772151899,0.5741638700433754,0.0,exploratory,,,,
+d_within_model_by_size,mlp,40,test_mse,10,0.5846845821518305,-0.13783783869805,0.9085218706730633,0.0,exploratory,,,,
+d_within_model_by_size,mlp,80,test_mse,10,-0.14024650966339397,-0.6556291390728477,0.5279503105590062,0.0,exploratory,,,,
+d_within_model_by_size,mlp,160,test_mse,10,0.3497195779097138,-0.45521669376871354,0.8967802116384243,0.0,exploratory,,,,
+d_mean_over_sizes,ridge_degree1,mean,test_mse,0,undefined,undefined,undefined,1.0,exploratory,,,,
+d_mean_over_sizes,ridge_cv,mean,test_mse,0,undefined,undefined,undefined,1.0,exploratory,,,,
+d_mean_over_sizes,ridge_wide,mean,test_mse,40,0.06476814020768162,-0.2494216819894862,0.42655899502661254,0.0398,exploratory,,,10;40;80;160,
+d_mean_over_sizes,rf,mean,test_mse,40,-0.08981074886617137,-0.4377667069298844,0.27206243320209145,0.001,exploratory,,,20;40;80;160,
+d_mean_over_sizes,mlp,mean,test_mse,50,0.027618479335342293,-0.2608001454346229,0.32007620643083756,0.0,exploratory,,,10;20;40;80;160,
+a_overall,four_models_of_proposal,all,near_mse,200,-0.7320042596024924,-0.785609796093555,-0.6729319438547547,0.0,exploratory,,,,
+a_overall,all_five_models,all,near_mse,250,-0.739463537481272,-0.78623610935399,-0.6873206143980987,0.0,exploratory,,,,
+b_overall_without_size40,four_models_of_proposal,all_except_40,near_mse,160,-0.7475395124022268,-0.7989893203627464,-0.688076560342066,0.0,exploratory,,,,
+b_overall_without_size40,all_five_models,all_except_40,near_mse,200,-0.7623721939765578,-0.8080425864666272,-0.7077243481941952,0.0,exploratory,,,,
+c_within_model_sizes_pooled,ridge_degree1,pooled,near_mse,50,undefined,undefined,undefined,1.0,exploratory,,,,
+c_within_model_sizes_pooled,ridge_cv,pooled,near_mse,50,-0.24253562503633294,not estimable,not estimable,0.3539,exploratory,,,,
+c_within_model_sizes_pooled,ridge_wide,pooled,near_mse,50,-0.9331574654988402,-0.962162054213224,-0.8852971332540425,0.0,exploratory,,,,
+c_within_model_sizes_pooled,rf,pooled,near_mse,50,-0.7430417184674457,-0.8236178880914274,-0.6280144006144787,0.0,exploratory,,,,
+c_within_model_sizes_pooled,mlp,pooled,near_mse,50,0.016769166301729865,-0.30064239725021025,0.32811243764889203,0.0,exploratory,,,,
+d_within_model_by_size,ridge_degree1,10,near_mse,10,undefined,undefined,undefined,1.0,exploratory,,,,
+d_within_model_by_size,ridge_degree1,20,near_mse,10,undefined,undefined,undefined,1.0,exploratory,,,,
+d_within_model_by_size,ridge_degree1,40,near_mse,10,undefined,undefined,undefined,1.0,exploratory,,,,
+d_within_model_by_size,ridge_degree1,80,near_mse,10,undefined,undefined,undefined,1.0,exploratory,,,,
+d_within_model_by_size,ridge_degree1,160,near_mse,10,undefined,undefined,undefined,1.0,exploratory,,,,
+d_within_model_by_size,ridge_cv,10,near_mse,10,-0.5222329678670935,not estimable,not estimable,0.3539,exploratory,,,,
+d_within_model_by_size,ridge_cv,20,near_mse,10,undefined,undefined,undefined,1.0,exploratory,,,,
+d_within_model_by_size,ridge_cv,40,near_mse,10,undefined,undefined,undefined,1.0,exploratory,,,,
+d_within_model_by_size,ridge_cv,80,near_mse,10,undefined,undefined,undefined,1.0,exploratory,,,,
+d_within_model_by_size,ridge_cv,160,near_mse,10,undefined,undefined,undefined,1.0,exploratory,,,,
+d_within_model_by_size,ridge_wide,10,near_mse,10,-0.8842048302391149,-0.9804556752077432,-0.5353729576861873,0.0066,exploratory,,,,
+d_within_model_by_size,ridge_wide,20,near_mse,10,-0.5222329678670935,not estimable,not estimable,0.3444,exploratory,,,,
+d_within_model_by_size,ridge_wide,40,near_mse,10,-0.812776759390954,-0.9712858623572642,-0.5270462766947298,0.0333,exploratory,,,,
+d_within_model_by_size,ridge_wide,80,near_mse,10,-0.9422535927041,-1.0,-0.6826859811408782,0.0,exploratory,,,,
+d_within_model_by_size,ridge_wide,160,near_mse,10,-0.8787878787878788,-1.0,-0.4444444444444444,0.0,exploratory,,,,
+d_within_model_by_size,rf,10,near_mse,10,-0.683349073208448,not estimable,not estimable,0.1108,exploratory,,,,
+d_within_model_by_size,rf,20,near_mse,10,-0.6917637567037024,-0.9342334600760372,-0.10223694350868336,0.001,exploratory,,,,
+d_within_model_by_size,rf,40,near_mse,10,-0.2147400916989471,-0.8150830667436733,0.49075615308617315,0.0,exploratory,,,,
+d_within_model_by_size,rf,80,near_mse,10,-0.15151515151515152,-0.7218543046357616,0.7532844164919608,0.0,exploratory,,,,
+d_within_model_by_size,rf,160,near_mse,10,-0.3475674369918894,-0.8867924528301887,0.547403483835366,0.0,exploratory,,,,
+d_within_model_by_size,mlp,10,near_mse,10,-0.01818181818181818,-0.5974842767295597,0.6981132075471698,0.0,exploratory,,,,
+d_within_model_by_size,mlp,20,near_mse,10,0.2195162759948775,-0.6476593985370392,0.8,0.0,exploratory,,,,
+d_within_model_by_size,mlp,40,near_mse,10,0.3508107492910983,-0.42627801944076366,0.8609233331048632,0.0,exploratory,,,,
+d_within_model_by_size,mlp,80,near_mse,10,-0.3048837166595521,-0.8436809691188077,0.45716359065567563,0.0,exploratory,,,,
+d_within_model_by_size,mlp,160,near_mse,10,-0.2147400916989471,-0.7721518987341772,0.5460565110609459,0.0,exploratory,,,,
+d_mean_over_sizes,ridge_degree1,mean,near_mse,0,undefined,undefined,undefined,1.0,exploratory,,,,
+d_mean_over_sizes,ridge_cv,mean,near_mse,0,undefined,undefined,undefined,1.0,exploratory,,,,
+d_mean_over_sizes,ridge_wide,mean,near_mse,40,-0.8795057652805119,-0.9446413624608162,-0.7208793616148509,0.0398,exploratory,,,10;40;80;160,
+d_mean_over_sizes,rf,mean,near_mse,40,-0.35139660922742266,-0.6159544677806682,0.030920593244320307,0.001,exploratory,,,20;40;80;160,
+d_mean_over_sizes,mlp,mean,near_mse,50,0.00650427974913168,-0.2986426997599875,0.3157385341990025,0.0,exploratory,,,10;20;40;80;160,
+a_overall,four_models_of_proposal,all,gain_error,200,-0.7576460513708518,-0.8080027134142894,-0.7032583822048549,0.0,exploratory,,,,
+a_overall,all_five_models,all,gain_error,250,-0.765226282695584,-0.80909340661776,-0.7163564969154852,0.0,exploratory,,,,
+b_overall_without_size40,four_models_of_proposal,all_except_40,gain_error,160,-0.7785658465410868,-0.8239297862329193,-0.7265612764335867,0.0,exploratory,,,,
+b_overall_without_size40,all_five_models,all_except_40,gain_error,200,-0.7910391031447523,-0.8324689446787898,-0.7419977116861038,0.0,exploratory,,,,
+c_within_model_sizes_pooled,ridge_degree1,pooled,gain_error,50,undefined,undefined,undefined,1.0,exploratory,,,,
+c_within_model_sizes_pooled,ridge_cv,pooled,gain_error,50,-0.24253562503633294,not estimable,not estimable,0.3539,exploratory,,,,
+c_within_model_sizes_pooled,ridge_wide,pooled,gain_error,50,-0.9348377293915373,-0.9642272171782852,-0.8862285142287497,0.0,exploratory,,,,
+c_within_model_sizes_pooled,rf,pooled,gain_error,50,-0.7469614901441615,-0.8295961525540776,-0.6335769224750873,0.0,exploratory,,,,
+c_within_model_sizes_pooled,mlp,pooled,gain_error,50,0.01541992303607344,-0.28980718146805245,0.31948497209596016,0.0,exploratory,,,,
+d_within_model_by_size,ridge_degree1,10,gain_error,10,undefined,undefined,undefined,1.0,exploratory,,,,
+d_within_model_by_size,ridge_degree1,20,gain_error,10,undefined,undefined,undefined,1.0,exploratory,,,,
+d_within_model_by_size,ridge_degree1,40,gain_error,10,undefined,undefined,undefined,1.0,exploratory,,,,
+d_within_model_by_size,ridge_degree1,80,gain_error,10,undefined,undefined,undefined,1.0,exploratory,,,,
+d_within_model_by_size,ridge_degree1,160,gain_error,10,undefined,undefined,undefined,1.0,exploratory,,,,
+d_within_model_by_size,ridge_cv,10,gain_error,10,-0.5222329678670935,not estimable,not estimable,0.3539,exploratory,,,,
+d_within_model_by_size,ridge_cv,20,gain_error,10,undefined,undefined,undefined,1.0,exploratory,,,,
+d_within_model_by_size,ridge_cv,40,gain_error,10,undefined,undefined,undefined,1.0,exploratory,,,,
+d_within_model_by_size,ridge_cv,80,gain_error,10,undefined,undefined,undefined,1.0,exploratory,,,,
+d_within_model_by_size,ridge_cv,160,gain_error,10,undefined,undefined,undefined,1.0,exploratory,,,,
+d_within_model_by_size,ridge_wide,10,gain_error,10,-0.8842048302391149,-0.9804556752077432,-0.5353729576861873,0.0066,exploratory,,,,
+d_within_model_by_size,ridge_wide,20,gain_error,10,-0.5222329678670935,not estimable,not estimable,0.3444,exploratory,,,,
+d_within_model_by_size,ridge_wide,40,gain_error,10,-0.812776759390954,-0.9712858623572642,-0.5270462766947298,0.0333,exploratory,,,,
+d_within_model_by_size,ridge_wide,80,gain_error,10,-0.9665698144513026,-1.0,-0.7873347137064851,0.0,exploratory,,,,
+d_within_model_by_size,ridge_wide,160,gain_error,10,-0.8787878787878788,-1.0,-0.4444444444444444,0.0,exploratory,,,,
+d_within_model_by_size,rf,10,gain_error,10,-0.683349073208448,not estimable,not estimable,0.1108,exploratory,,,,
+d_within_model_by_size,rf,20,gain_error,10,-0.6917637567037024,-0.9413160730419347,-0.14696560629373231,0.001,exploratory,,,,
+d_within_model_by_size,rf,40,gain_error,10,-0.22701095408174407,-0.848528137423857,0.46754231163057647,0.0,exploratory,,,,
+d_within_model_by_size,rf,80,gain_error,10,-0.15151515151515152,-0.7272727272727273,0.688411588411587,0.0,exploratory,,,,
+d_within_model_by_size,rf,160,gain_error,10,-0.13414883533020291,-0.8026264088935204,0.788912248899095,0.0,exploratory,,,,
+d_within_model_by_size,mlp,10,gain_error,10,-0.04242424242424243,-0.620253164556962,0.6981132075471698,0.0,exploratory,,,,
+d_within_model_by_size,mlp,20,gain_error,10,0.2743953449935969,-0.5416769937238909,0.8213206499674126,0.0,exploratory,,,,
+d_within_model_by_size,mlp,40,gain_error,10,0.3015741528993652,-0.48862509174902014,0.8300693497923205,0.0,exploratory,,,,
+d_within_model_by_size,mlp,80,gain_error,10,-0.43293487765656397,-0.8864149402379751,0.285837908058629,0.0,exploratory,,,,
+d_within_model_by_size,mlp,160,gain_error,10,-0.23928181646454105,-0.8113207547169812,0.42857142857142855,0.0,exploratory,,,,
+d_mean_over_sizes,ridge_degree1,mean,gain_error,0,undefined,undefined,undefined,1.0,exploratory,,,,
+d_mean_over_sizes,ridge_cv,mean,gain_error,0,undefined,undefined,undefined,1.0,exploratory,,,,
+d_mean_over_sizes,ridge_wide,mean,gain_error,40,-0.8855848207173126,-0.9494210279929856,-0.734940669323206,0.0398,exploratory,,,10;40;80;160,
+d_mean_over_sizes,rf,mean,gain_error,40,-0.30110967440770026,-0.5917062108391835,0.06687645480022558,0.001,exploratory,,,20;40;80;160,
+d_mean_over_sizes,mlp,mean,gain_error,50,-0.02773428773047707,-0.317313915185475,0.26638344930860774,0.0,exploratory,,,10;20;40;80;160,
+a_overall,four_models_of_proposal,all,gain_theta,200,-0.7888914458662083,-0.821395480795494,-0.7533263476976784,0.0,exploratory,,,,
+a_overall,all_five_models,all,gain_theta,250,-0.7853268070892755,-0.8194736303437277,-0.747836003533913,0.0,exploratory,,,,
+b_overall_without_size40,four_models_of_proposal,all_except_40,gain_theta,160,-0.794000565230899,-0.8275751900912915,-0.7554112741391554,0.0,exploratory,,,,
+b_overall_without_size40,all_five_models,all_except_40,gain_theta,200,-0.8021238604282155,-0.8372239274465478,-0.7602757854138139,0.0,exploratory,,,,
+c_within_model_sizes_pooled,ridge_degree1,pooled,gain_theta,50,undefined,undefined,undefined,1.0,exploratory,,,,
+c_within_model_sizes_pooled,ridge_cv,pooled,gain_theta,50,-0.24253562503633294,not estimable,not estimable,0.3539,exploratory,,,,
+c_within_model_sizes_pooled,ridge_wide,pooled,gain_theta,50,-0.9360597394953172,-0.9651424017723523,-0.8880994450539079,0.0,exploratory,,,,
+c_within_model_sizes_pooled,rf,pooled,gain_theta,50,-0.7817494637750145,-0.8652171865815016,-0.6461452234081536,0.0,exploratory,,,,
+c_within_model_sizes_pooled,mlp,pooled,gain_theta,50,0.1504406241206915,-0.12872516929841735,0.43773893163138083,0.0,exploratory,,,,
+d_within_model_by_size,ridge_degree1,10,gain_theta,10,undefined,undefined,undefined,1.0,exploratory,,,,
+d_within_model_by_size,ridge_degree1,20,gain_theta,10,undefined,undefined,undefined,1.0,exploratory,,,,
+d_within_model_by_size,ridge_degree1,40,gain_theta,10,undefined,undefined,undefined,1.0,exploratory,,,,
+d_within_model_by_size,ridge_degree1,80,gain_theta,10,undefined,undefined,undefined,1.0,exploratory,,,,
+d_within_model_by_size,ridge_degree1,160,gain_theta,10,undefined,undefined,undefined,1.0,exploratory,,,,
+d_within_model_by_size,ridge_cv,10,gain_theta,10,-0.5222329678670935,not estimable,not estimable,0.3539,exploratory,,,,
+d_within_model_by_size,ridge_cv,20,gain_theta,10,undefined,undefined,undefined,1.0,exploratory,,,,
+d_within_model_by_size,ridge_cv,40,gain_theta,10,undefined,undefined,undefined,1.0,exploratory,,,,
+d_within_model_by_size,ridge_cv,80,gain_theta,10,undefined,undefined,undefined,1.0,exploratory,,,,
+d_within_model_by_size,ridge_cv,160,gain_theta,10,undefined,undefined,undefined,1.0,exploratory,,,,
+d_within_model_by_size,ridge_wide,10,gain_theta,10,-0.8842048302391149,-0.9804556752077432,-0.5353729576861873,0.0066,exploratory,,,,
+d_within_model_by_size,ridge_wide,20,gain_theta,10,-0.5222329678670935,not estimable,not estimable,0.3444,exploratory,,,,
+d_within_model_by_size,ridge_wide,40,gain_theta,10,-0.812776759390954,-0.9712858623572642,-0.5270462766947298,0.0333,exploratory,,,,
+d_within_model_by_size,ridge_wide,80,gain_theta,10,-0.9787279253249039,-1.0,-0.8125,0.0,exploratory,,,,
+d_within_model_by_size,ridge_wide,160,gain_theta,10,-0.8424242424242424,-1.0,-0.32075471698113206,0.0,exploratory,,,,
+d_within_model_by_size,rf,10,gain_theta,10,-0.7006490497453707,not estimable,not estimable,0.1108,exploratory,,,,
+d_within_model_by_size,rf,20,gain_theta,10,-0.7693447387639307,-0.9424429732158732,-0.3184597689966602,0.001,exploratory,,,,
+d_within_model_by_size,rf,40,gain_theta,10,-0.5460533760344655,-0.9279506836809814,0.10828025477707007,0.0,exploratory,,,,
+d_within_model_by_size,rf,80,gain_theta,10,-0.38181818181818183,-0.9259259259259259,0.5034221235664055,0.0,exploratory,,,,
+d_within_model_by_size,rf,160,gain_theta,10,-0.11585581233062979,-0.6753246753246753,0.792593923901217,0.0,exploratory,,,,
+d_within_model_by_size,mlp,10,gain_theta,10,-0.01818181818181818,-0.5802469135802469,0.6352201257861635,0.0,exploratory,,,,
+d_within_model_by_size,mlp,20,gain_theta,10,0.2743953449935969,-0.5416769937238909,0.8213206499674126,0.0,exploratory,,,,
+d_within_model_by_size,mlp,40,gain_theta,10,0.14770978917519928,-0.5241016119797874,0.6478306089259439,0.0,exploratory,,,,
+d_within_model_by_size,mlp,80,gain_theta,10,-0.3719581343246536,-0.9735138839978988,0.4000324149958692,0.0,exploratory,,,,
+d_within_model_by_size,mlp,160,gain_theta,10,0.4110738898236987,-0.32911458330692184,0.8867924528301887,0.0,exploratory,,,,
+d_mean_over_sizes,ridge_degree1,mean,gain_theta,0,undefined,undefined,undefined,1.0,exploratory,,,,
+d_mean_over_sizes,ridge_cv,mean,gain_theta,0,undefined,undefined,undefined,1.0,exploratory,,,,
+d_mean_over_sizes,ridge_wide,mean,gain_theta,40,-0.8795334393448038,-0.9502785975403891,-0.717511557988543,0.0398,exploratory,,,10;40;80;160,
+d_mean_over_sizes,rf,mean,gain_theta,40,-0.45326802723680193,-0.6932147406424127,-0.08426560527105383,0.001,exploratory,,,20;40;80;160,
+d_mean_over_sizes,mlp,mean,gain_theta,50,0.08860781429720463,-0.2139241238859008,0.36930838665444454,0.0,exploratory,,,10;20;40;80;160,
+a_overall,four_models_of_proposal,all,spec_radius,200,-0.7672328775224108,-0.8127519172222152,-0.7178333999898748,0.0,exploratory,,,,
+a_overall,all_five_models,all,spec_radius,250,-0.7725042264963173,-0.8143709718571925,-0.7272588216882493,0.0,exploratory,,,,
+b_overall_without_size40,four_models_of_proposal,all_except_40,spec_radius,160,-0.7927045326259624,-0.8320498027228608,-0.7480450295878582,0.0,exploratory,,,,
+b_overall_without_size40,all_five_models,all_except_40,spec_radius,200,-0.8023234895707251,-0.8417982354322254,-0.7565415775898915,0.0,exploratory,,,,
+c_within_model_sizes_pooled,ridge_degree1,pooled,spec_radius,50,undefined,undefined,undefined,1.0,exploratory,,,,
+c_within_model_sizes_pooled,ridge_cv,pooled,spec_radius,50,-0.24253562503633294,not estimable,not estimable,0.3539,exploratory,,,,
+c_within_model_sizes_pooled,ridge_wide,pooled,spec_radius,50,-0.9340230559890175,-0.9638992661152466,-0.8853875649472084,0.0,exploratory,,,,
+c_within_model_sizes_pooled,rf,pooled,spec_radius,50,-0.7480884245012173,-0.8328552986289087,-0.6248471300077018,0.0,exploratory,,,,
+c_within_model_sizes_pooled,mlp,pooled,spec_radius,50,0.008191834112914015,-0.31935850159085327,0.3217642646973073,0.0,exploratory,,,,
+d_within_model_by_size,ridge_degree1,10,spec_radius,10,undefined,undefined,undefined,1.0,exploratory,,,,
+d_within_model_by_size,ridge_degree1,20,spec_radius,10,undefined,undefined,undefined,1.0,exploratory,,,,
+d_within_model_by_size,ridge_degree1,40,spec_radius,10,undefined,undefined,undefined,1.0,exploratory,,,,
+d_within_model_by_size,ridge_degree1,80,spec_radius,10,undefined,undefined,undefined,1.0,exploratory,,,,
+d_within_model_by_size,ridge_degree1,160,spec_radius,10,undefined,undefined,undefined,1.0,exploratory,,,,
+d_within_model_by_size,ridge_cv,10,spec_radius,10,-0.5222329678670935,not estimable,not estimable,0.3539,exploratory,,,,
+d_within_model_by_size,ridge_cv,20,spec_radius,10,undefined,undefined,undefined,1.0,exploratory,,,,
+d_within_model_by_size,ridge_cv,40,spec_radius,10,undefined,undefined,undefined,1.0,exploratory,,,,
+d_within_model_by_size,ridge_cv,80,spec_radius,10,undefined,undefined,undefined,1.0,exploratory,,,,
+d_within_model_by_size,ridge_cv,160,spec_radius,10,undefined,undefined,undefined,1.0,exploratory,,,,
+d_within_model_by_size,ridge_wide,10,spec_radius,10,-0.8842048302391149,-0.9804556752077432,-0.5353729576861873,0.0066,exploratory,,,,
+d_within_model_by_size,ridge_wide,20,spec_radius,10,-0.5222329678670935,not estimable,not estimable,0.3444,exploratory,,,,
+d_within_model_by_size,ridge_wide,40,spec_radius,10,-0.812776759390954,-0.9712858623572642,-0.5270462766947298,0.0333,exploratory,,,,
+d_within_model_by_size,ridge_wide,80,spec_radius,10,-0.9787279253249039,-1.0,-0.8125,0.0,exploratory,,,,
+d_within_model_by_size,ridge_wide,160,spec_radius,10,-0.806060606060606,-1.0,-0.18618135376756104,0.0,exploratory,,,,
+d_within_model_by_size,rf,10,spec_radius,10,-0.7006490497453707,not estimable,not estimable,0.1108,exploratory,,,,
+d_within_model_by_size,rf,20,spec_radius,10,-0.7693447387639307,-0.9424429732158732,-0.3184597689966602,0.001,exploratory,,,,
+d_within_model_by_size,rf,40,spec_radius,10,-0.251552678847338,-0.9028999114026197,0.43145549730400484,0.0,exploratory,,,,
+d_within_model_by_size,rf,80,spec_radius,10,-0.3090909090909091,-0.9135802469135802,0.5286624203821656,0.0,exploratory,,,,
+d_within_model_by_size,rf,160,spec_radius,10,-0.1280511609970119,-0.803921568627451,0.792593923901217,0.0,exploratory,,,,
+d_within_model_by_size,mlp,10,spec_radius,10,0.07878787878787878,-0.7283950617283951,0.7142857142857143,0.0,exploratory,,,,
+d_within_model_by_size,mlp,20,spec_radius,10,-0.018293022999573125,-0.6340177580466145,0.6352487135505999,0.0,exploratory,,,,
+d_within_model_by_size,mlp,40,spec_radius,10,0.17848266192003245,-0.49369622004222474,0.6923108935825384,0.0,exploratory,,,,
+d_within_model_by_size,mlp,80,spec_radius,10,0.4146418546569908,-0.31685654926590373,0.9241474716559432,0.0,exploratory,,,,
+d_within_model_by_size,mlp,160,spec_radius,10,-0.03067715595699244,-0.673202614379085,0.7199794615325947,0.0,exploratory,,,,
+d_mean_over_sizes,ridge_degree1,mean,spec_radius,0,undefined,undefined,undefined,1.0,exploratory,,,,
+d_mean_over_sizes,ridge_cv,mean,spec_radius,0,undefined,undefined,undefined,1.0,exploratory,,,,
+d_mean_over_sizes,ridge_wide,mean,spec_radius,40,-0.8704425302538947,-0.9460905989035981,-0.6921877845863273,0.0398,exploratory,,,10;40;80;160,
+d_mean_over_sizes,rf,mean,spec_radius,40,-0.36450987192479745,-0.6564498456909745,-0.0009807219929811658,0.001,exploratory,,,20;40;80;160,
+d_mean_over_sizes,mlp,mean,spec_radius,50,0.1245884432816673,-0.1859605717233787,0.40545874706905033,0.0,exploratory,,,10;20;40;80;160,
+a_overall,four_models_of_proposal,all,near_mse_large,200,-0.8376491440197195,-0.8613474400735194,-0.8100064616239309,0.0,sensitivity,,,,
+a_overall,all_five_models,all,near_mse_large,250,-0.8467204736563844,-0.8697824378131119,-0.81829697519151,0.0,sensitivity,,,,
+b_overall_without_size40,four_models_of_proposal,all_except_40,near_mse_large,160,-0.8465675169398272,-0.8662667035242233,-0.824064112229073,0.0,sensitivity,,,,
+b_overall_without_size40,all_five_models,all_except_40,near_mse_large,200,-0.8621990880179148,-0.8828537836090804,-0.8364476712647861,0.0,sensitivity,,,,
+c_within_model_sizes_pooled,ridge_degree1,pooled,near_mse_large,50,undefined,undefined,undefined,1.0,sensitivity,,,,
+c_within_model_sizes_pooled,ridge_cv,pooled,near_mse_large,50,-0.24253562503633294,not estimable,not estimable,0.3539,sensitivity,,,,
+c_within_model_sizes_pooled,ridge_wide,pooled,near_mse_large,50,-0.9326992117099228,-0.9617464871827126,-0.8849965936220184,0.0,sensitivity,,,,
+c_within_model_sizes_pooled,rf,pooled,near_mse_large,50,-0.8861133846675737,-0.9274329612279818,-0.824001851897132,0.0,sensitivity,,,,
+c_within_model_sizes_pooled,mlp,pooled,near_mse_large,50,0.10254248818988838,-0.20079261756586225,0.40561040046800056,0.0,sensitivity,,,,
+d_within_model_by_size,ridge_degree1,10,near_mse_large,10,undefined,undefined,undefined,1.0,sensitivity,,,,
+d_within_model_by_size,ridge_degree1,20,near_mse_large,10,undefined,undefined,undefined,1.0,sensitivity,,,,
+d_within_model_by_size,ridge_degree1,40,near_mse_large,10,undefined,undefined,undefined,1.0,sensitivity,,,,
+d_within_model_by_size,ridge_degree1,80,near_mse_large,10,undefined,undefined,undefined,1.0,sensitivity,,,,
+d_within_model_by_size,ridge_degree1,160,near_mse_large,10,undefined,undefined,undefined,1.0,sensitivity,,,,
+d_within_model_by_size,ridge_cv,10,near_mse_large,10,-0.5222329678670935,not estimable,not estimable,0.3539,sensitivity,,,,
+d_within_model_by_size,ridge_cv,20,near_mse_large,10,undefined,undefined,undefined,1.0,sensitivity,,,,
+d_within_model_by_size,ridge_cv,40,near_mse_large,10,undefined,undefined,undefined,1.0,sensitivity,,,,
+d_within_model_by_size,ridge_cv,80,near_mse_large,10,undefined,undefined,undefined,1.0,sensitivity,,,,
+d_within_model_by_size,ridge_cv,160,near_mse_large,10,undefined,undefined,undefined,1.0,sensitivity,,,,
+d_within_model_by_size,ridge_wide,10,near_mse_large,10,-0.8842048302391149,-0.9804556752077432,-0.5353729576861873,0.0066,sensitivity,,,,
+d_within_model_by_size,ridge_wide,20,near_mse_large,10,-0.5222329678670935,not estimable,not estimable,0.3444,sensitivity,,,,
+d_within_model_by_size,ridge_wide,40,near_mse_large,10,-0.812776759390954,-0.9712858623572642,-0.5270462766947298,0.0333,sensitivity,,,,
+d_within_model_by_size,ridge_wide,80,near_mse_large,10,-0.9665698144513026,-1.0,-0.7873347137064851,0.0,sensitivity,,,,
+d_within_model_by_size,ridge_wide,160,near_mse_large,10,-0.8787878787878788,-1.0,-0.4444444444444444,0.0,sensitivity,,,,
+d_within_model_by_size,rf,10,near_mse_large,10,-0.7006490497453707,not estimable,not estimable,0.1108,sensitivity,,,,
+d_within_model_by_size,rf,20,near_mse_large,10,-0.6917637567037024,-0.9342334600760372,-0.10223694350868336,0.001,sensitivity,,,,
+d_within_model_by_size,rf,40,near_mse_large,10,-0.5583242384172624,-0.8984119392231652,0.10000847485257945,0.0,sensitivity,,,,
+d_within_model_by_size,rf,80,near_mse_large,10,-0.5393939393939394,-0.949685534591195,0.281088573360378,0.0,sensitivity,,,,
+d_within_model_by_size,rf,160,near_mse_large,10,-0.31098139099274313,-0.8113207547169812,0.6149334685374569,0.0,sensitivity,,,,
+d_within_model_by_size,mlp,10,near_mse_large,10,-0.18787878787878787,-0.7142857142857143,0.554210674836732,0.0,sensitivity,,,,
+d_within_model_by_size,mlp,20,near_mse_large,10,0.21341860166168647,-0.6161789231182667,0.7923767851139534,0.0,sensitivity,,,,
+d_within_model_by_size,mlp,40,near_mse_large,10,0.41235649478076464,-0.18359961832610486,0.7720903489061458,0.0,sensitivity,,,,
+d_within_model_by_size,mlp,80,near_mse_large,10,-0.2621999963272148,-0.8286966277137987,0.5220125786163522,0.0,sensitivity,,,,
+d_within_model_by_size,mlp,160,near_mse_large,10,0.006135431191398488,-0.6612198783803215,0.63201450127515,0.0,sensitivity,,,,
+d_mean_over_sizes,ridge_degree1,mean,near_mse_large,0,undefined,undefined,undefined,1.0,sensitivity,,,,
+d_mean_over_sizes,ridge_cv,mean,near_mse_large,0,undefined,undefined,undefined,1.0,sensitivity,,,,
+d_mean_over_sizes,ridge_wide,mean,near_mse_large,40,-0.8855848207173126,-0.9494210279929856,-0.734940669323206,0.0398,sensitivity,,,10;40;80;160,
+d_mean_over_sizes,rf,mean,near_mse_large,40,-0.5251158313769119,-0.7326047878562143,-0.16286875978981916,0.001,sensitivity,,,20;40;80;160,
+d_mean_over_sizes,mlp,mean,near_mse_large,50,0.036366348685569386,-0.26313276283501075,0.3250324248637196,0.0,sensitivity,,,10;20;40;80;160,
+a_overall,four_models_of_proposal,all,gain_error_large,200,-0.8524624877252113,-0.8726767335881361,-0.8298006347242706,0.0,sensitivity,,,,
+a_overall,all_five_models,all,gain_error_large,250,-0.8649561491968514,-0.8845857250328764,-0.8414563742587022,0.0,sensitivity,,,,
+b_overall_without_size40,four_models_of_proposal,all_except_40,gain_error_large,160,-0.8573051389000206,-0.8764023571024854,-0.8357447671819328,0.0,sensitivity,,,,
+b_overall_without_size40,all_five_models,all_except_40,gain_error_large,200,-0.8773971914600011,-0.8960171531872345,-0.8546156660168115,0.0,sensitivity,,,,
+c_within_model_sizes_pooled,ridge_degree1,pooled,gain_error_large,50,undefined,undefined,undefined,1.0,sensitivity,,,,
+c_within_model_sizes_pooled,ridge_cv,pooled,gain_error_large,50,-0.24253562503633294,not estimable,not estimable,0.3539,sensitivity,,,,
+c_within_model_sizes_pooled,ridge_wide,pooled,gain_error_large,50,-0.9326992117099228,-0.9617464871827126,-0.8849965936220184,0.0,sensitivity,,,,
+c_within_model_sizes_pooled,rf,pooled,gain_error_large,50,-0.9134047949667077,-0.943183301107119,-0.8642742718780178,0.0,sensitivity,,,,
+c_within_model_sizes_pooled,mlp,pooled,gain_error_large,50,0.13955030347646463,-0.16020660606031265,0.44120926484583706,0.0,sensitivity,,,,
+d_within_model_by_size,ridge_degree1,10,gain_error_large,10,undefined,undefined,undefined,1.0,sensitivity,,,,
+d_within_model_by_size,ridge_degree1,20,gain_error_large,10,undefined,undefined,undefined,1.0,sensitivity,,,,
+d_within_model_by_size,ridge_degree1,40,gain_error_large,10,undefined,undefined,undefined,1.0,sensitivity,,,,
+d_within_model_by_size,ridge_degree1,80,gain_error_large,10,undefined,undefined,undefined,1.0,sensitivity,,,,
+d_within_model_by_size,ridge_degree1,160,gain_error_large,10,undefined,undefined,undefined,1.0,sensitivity,,,,
+d_within_model_by_size,ridge_cv,10,gain_error_large,10,-0.5222329678670935,not estimable,not estimable,0.3539,sensitivity,,,,
+d_within_model_by_size,ridge_cv,20,gain_error_large,10,undefined,undefined,undefined,1.0,sensitivity,,,,
+d_within_model_by_size,ridge_cv,40,gain_error_large,10,undefined,undefined,undefined,1.0,sensitivity,,,,
+d_within_model_by_size,ridge_cv,80,gain_error_large,10,undefined,undefined,undefined,1.0,sensitivity,,,,
+d_within_model_by_size,ridge_cv,160,gain_error_large,10,undefined,undefined,undefined,1.0,sensitivity,,,,
+d_within_model_by_size,ridge_wide,10,gain_error_large,10,-0.8842048302391149,-0.9804556752077432,-0.5353729576861873,0.0066,sensitivity,,,,
+d_within_model_by_size,ridge_wide,20,gain_error_large,10,-0.5222329678670935,not estimable,not estimable,0.3444,sensitivity,,,,
+d_within_model_by_size,ridge_wide,40,gain_error_large,10,-0.812776759390954,-0.9712858623572642,-0.5270462766947298,0.0333,sensitivity,,,,
+d_within_model_by_size,ridge_wide,80,gain_error_large,10,-0.9665698144513026,-1.0,-0.7873347137064851,0.0,sensitivity,,,,
+d_within_model_by_size,ridge_wide,160,gain_error_large,10,-0.8787878787878788,-1.0,-0.4444444444444444,0.0,sensitivity,,,,
+d_within_model_by_size,rf,10,gain_error_large,10,-0.7006490497453707,not estimable,not estimable,0.1108,sensitivity,,,,
+d_within_model_by_size,rf,20,gain_error_large,10,-0.7693447387639307,-0.9683553891609131,-0.28437558246178996,0.001,sensitivity,,,,
+d_within_model_by_size,rf,40,gain_error_large,10,-0.6933037246280291,-0.9620253164556962,-0.044166015698443514,0.0,sensitivity,,,,
+d_within_model_by_size,rf,80,gain_error_large,10,-0.7575757575757576,-0.987012987012987,-0.14465408805031446,0.0,sensitivity,,,,
+d_within_model_by_size,rf,160,gain_error_large,10,-0.2439069733276417,-0.7365413405008107,0.645604340257563,0.0,sensitivity,,,,
+d_within_model_by_size,mlp,10,gain_error_large,10,-0.18787878787878787,-0.7142857142857143,0.554210674836732,0.0,sensitivity,,,,
+d_within_model_by_size,mlp,20,gain_error_large,10,0.21341860166168647,-0.6161789231182667,0.7923767851139534,0.0,sensitivity,,,,
+d_within_model_by_size,mlp,40,gain_error_large,10,0.3938927711338647,-0.2286647801900118,0.8267673819143255,0.0,sensitivity,,,,
+d_within_model_by_size,mlp,80,gain_error_large,10,-0.39634883165741774,-0.9600066225165562,0.40640310047553896,0.0,sensitivity,,,,
+d_within_model_by_size,mlp,160,gain_error_large,10,0.4233447522064957,-0.42635114260438295,0.9743587886945868,0.0,sensitivity,,,,
+d_mean_over_sizes,ridge_degree1,mean,gain_error_large,0,undefined,undefined,undefined,1.0,sensitivity,,,,
+d_mean_over_sizes,ridge_cv,mean,gain_error_large,0,undefined,undefined,undefined,1.0,sensitivity,,,,
+d_mean_over_sizes,ridge_wide,mean,gain_error_large,40,-0.8855848207173126,-0.9494210279929856,-0.734940669323206,0.0398,sensitivity,,,10;40;80;160,
+d_mean_over_sizes,rf,mean,gain_error_large,40,-0.6160327985738397,-0.7953873037507059,-0.2957320977292093,0.001,sensitivity,,,20;40;80;160,
+d_mean_over_sizes,mlp,mean,gain_error_large,50,0.08928570109316826,-0.2315228836869377,0.37790254166647563,0.0,sensitivity,,,10;20;40;80;160,
+a_overall,four_models_of_proposal,all,near_mse_small,200,-0.6347823375654157,-0.7038887769356417,-0.5646809543947224,0.0,sensitivity,,,,
+a_overall,all_five_models,all,near_mse_small,250,-0.6642004540971791,-0.7226739921771305,-0.6028756932740891,0.0,sensitivity,,,,
+b_overall_without_size40,four_models_of_proposal,all_except_40,near_mse_small,160,-0.6411389945217905,-0.7119719507036848,-0.5652064644446747,0.0,sensitivity,,,,
+b_overall_without_size40,all_five_models,all_except_40,near_mse_small,200,-0.6808134202725884,-0.7400905666099895,-0.6148465965465596,0.0,sensitivity,,,,
+c_within_model_sizes_pooled,ridge_degree1,pooled,near_mse_small,50,undefined,undefined,undefined,1.0,sensitivity,,,,
+c_within_model_sizes_pooled,ridge_cv,pooled,near_mse_small,50,-0.24253562503633294,not estimable,not estimable,0.3539,sensitivity,,,,
+c_within_model_sizes_pooled,ridge_wide,pooled,near_mse_small,50,-0.9338193876383876,-0.9627438490982366,-0.8855895986478882,0.0,sensitivity,,,,
+c_within_model_sizes_pooled,rf,pooled,near_mse_small,50,-0.6601875446508647,-0.7790343276443783,-0.5073323618635355,0.0,sensitivity,,,,
+c_within_model_sizes_pooled,mlp,pooled,near_mse_small,50,0.1156494227705508,-0.1970466910568806,0.4120636546905538,0.0,sensitivity,,,,
+d_within_model_by_size,ridge_degree1,10,near_mse_small,10,undefined,undefined,undefined,1.0,sensitivity,,,,
+d_within_model_by_size,ridge_degree1,20,near_mse_small,10,undefined,undefined,undefined,1.0,sensitivity,,,,
+d_within_model_by_size,ridge_degree1,40,near_mse_small,10,undefined,undefined,undefined,1.0,sensitivity,,,,
+d_within_model_by_size,ridge_degree1,80,near_mse_small,10,undefined,undefined,undefined,1.0,sensitivity,,,,
+d_within_model_by_size,ridge_degree1,160,near_mse_small,10,undefined,undefined,undefined,1.0,sensitivity,,,,
+d_within_model_by_size,ridge_cv,10,near_mse_small,10,-0.5222329678670935,not estimable,not estimable,0.3539,sensitivity,,,,
+d_within_model_by_size,ridge_cv,20,near_mse_small,10,undefined,undefined,undefined,1.0,sensitivity,,,,
+d_within_model_by_size,ridge_cv,40,near_mse_small,10,undefined,undefined,undefined,1.0,sensitivity,,,,
+d_within_model_by_size,ridge_cv,80,near_mse_small,10,undefined,undefined,undefined,1.0,sensitivity,,,,
+d_within_model_by_size,ridge_cv,160,near_mse_small,10,undefined,undefined,undefined,1.0,sensitivity,,,,
+d_within_model_by_size,ridge_wide,10,near_mse_small,10,-0.8842048302391149,-0.9804556752077432,-0.5353729576861873,0.0066,sensitivity,,,,
+d_within_model_by_size,ridge_wide,20,near_mse_small,10,-0.5222329678670935,not estimable,not estimable,0.3444,sensitivity,,,,
+d_within_model_by_size,ridge_wide,40,near_mse_small,10,-0.812776759390954,-0.9712858623572642,-0.5270462766947298,0.0333,sensitivity,,,,
+d_within_model_by_size,ridge_wide,80,near_mse_small,10,-0.9422535927041,-1.0,-0.6826859811408782,0.0,sensitivity,,,,
+d_within_model_by_size,ridge_wide,160,near_mse_small,10,-0.8787878787878788,-1.0,-0.4444444444444444,0.0,sensitivity,,,,
+d_within_model_by_size,rf,10,near_mse_small,10,-0.683349073208448,not estimable,not estimable,0.1108,sensitivity,,,,
+d_within_model_by_size,rf,20,near_mse_small,10,-0.665903429350293,-0.9483517644747597,-0.09178347582258042,0.001,sensitivity,,,,
+d_within_model_by_size,rf,40,near_mse_small,10,0.03067715595699244,-0.8142531425860682,0.7987587348739056,0.0,sensitivity,,,,
+d_within_model_by_size,rf,80,near_mse_small,10,-0.2,-0.625,0.7307692307692307,0.0,sensitivity,,,,
+d_within_model_by_size,rf,160,near_mse_small,10,-0.5487906899871938,-0.961038961038961,0.20754716981132076,0.0,sensitivity,,,,
+d_within_model_by_size,mlp,10,near_mse_small,10,0.12727272727272726,-0.4935106033207299,0.7625,0.0,sensitivity,,,,
+d_within_model_by_size,mlp,20,near_mse_small,10,0.2743953449935969,-0.5416769937238909,0.8213206499674126,0.0,sensitivity,,,,
+d_within_model_by_size,mlp,40,near_mse_small,10,0.5292934112111307,-0.13725490196078433,0.8703208906466803,0.0,sensitivity,,,,
+d_within_model_by_size,mlp,80,near_mse_small,10,0.15853953266296708,-0.6456665561068465,0.7088607594936709,0.0,sensitivity,,,,
+d_within_model_by_size,mlp,160,near_mse_small,10,0.07976060548818034,-0.6344412685745152,0.749240329130135,0.0,sensitivity,,,,
+d_mean_over_sizes,ridge_degree1,mean,near_mse_small,0,undefined,undefined,undefined,1.0,sensitivity,,,,
+d_mean_over_sizes,ridge_cv,mean,near_mse_small,0,undefined,undefined,undefined,1.0,sensitivity,,,,
+d_mean_over_sizes,ridge_wide,mean,near_mse_small,40,-0.8795057652805119,-0.9446413624608162,-0.7208793616148509,0.0398,sensitivity,,,10;40;80;160,
+d_mean_over_sizes,rf,mean,near_mse_small,40,-0.3460042408451236,-0.624851769624455,0.03822390265637594,0.001,sensitivity,,,20;40;80;160,
+d_mean_over_sizes,mlp,mean,near_mse_small,50,0.23385232432572045,-0.0851859651907979,0.49243414345903713,0.0,sensitivity,,,10;20;40;80;160,
+a_overall,four_models_of_proposal,all,gain_error_small,200,-0.6606816509153799,-0.7295891703940858,-0.5895295832320727,0.0,sensitivity,,,,
+a_overall,all_five_models,all,gain_error_small,250,-0.689006454447351,-0.747178078964767,-0.6270637715256814,0.0,sensitivity,,,,
+b_overall_without_size40,four_models_of_proposal,all_except_40,gain_error_small,160,-0.6708594900082617,-0.7413640396869968,-0.5928346026049273,0.0,sensitivity,,,,
+b_overall_without_size40,all_five_models,all_except_40,gain_error_small,200,-0.7087384976889881,-0.7670384890450848,-0.6426718051699806,0.0,sensitivity,,,,
+c_within_model_sizes_pooled,ridge_degree1,pooled,gain_error_small,50,undefined,undefined,undefined,1.0,sensitivity,,,,
+c_within_model_sizes_pooled,ridge_cv,pooled,gain_error_small,50,-0.24253562503633294,not estimable,not estimable,0.3539,sensitivity,,,,
+c_within_model_sizes_pooled,ridge_wide,pooled,gain_error_small,50,-0.9348377293915373,-0.9642272171782852,-0.8862285142287497,0.0,sensitivity,,,,
+c_within_model_sizes_pooled,rf,pooled,gain_error_small,50,-0.6748376912925901,-0.7912983693844682,-0.5234468280929222,0.0,sensitivity,,,,
+c_within_model_sizes_pooled,mlp,pooled,gain_error_small,50,0.07483481398444392,-0.2334619567535275,0.37779506945567565,0.0,sensitivity,,,,
+d_within_model_by_size,ridge_degree1,10,gain_error_small,10,undefined,undefined,undefined,1.0,sensitivity,,,,
+d_within_model_by_size,ridge_degree1,20,gain_error_small,10,undefined,undefined,undefined,1.0,sensitivity,,,,
+d_within_model_by_size,ridge_degree1,40,gain_error_small,10,undefined,undefined,undefined,1.0,sensitivity,,,,
+d_within_model_by_size,ridge_degree1,80,gain_error_small,10,undefined,undefined,undefined,1.0,sensitivity,,,,
+d_within_model_by_size,ridge_degree1,160,gain_error_small,10,undefined,undefined,undefined,1.0,sensitivity,,,,
+d_within_model_by_size,ridge_cv,10,gain_error_small,10,-0.5222329678670935,not estimable,not estimable,0.3539,sensitivity,,,,
+d_within_model_by_size,ridge_cv,20,gain_error_small,10,undefined,undefined,undefined,1.0,sensitivity,,,,
+d_within_model_by_size,ridge_cv,40,gain_error_small,10,undefined,undefined,undefined,1.0,sensitivity,,,,
+d_within_model_by_size,ridge_cv,80,gain_error_small,10,undefined,undefined,undefined,1.0,sensitivity,,,,
+d_within_model_by_size,ridge_cv,160,gain_error_small,10,undefined,undefined,undefined,1.0,sensitivity,,,,
+d_within_model_by_size,ridge_wide,10,gain_error_small,10,-0.8842048302391149,-0.9804556752077432,-0.5353729576861873,0.0066,sensitivity,,,,
+d_within_model_by_size,ridge_wide,20,gain_error_small,10,-0.5222329678670935,not estimable,not estimable,0.3444,sensitivity,,,,
+d_within_model_by_size,ridge_wide,40,gain_error_small,10,-0.812776759390954,-0.9712858623572642,-0.5270462766947298,0.0333,sensitivity,,,,
+d_within_model_by_size,ridge_wide,80,gain_error_small,10,-0.9665698144513026,-1.0,-0.7873347137064851,0.0,sensitivity,,,,
+d_within_model_by_size,ridge_wide,160,gain_error_small,10,-0.8787878787878788,-1.0,-0.4444444444444444,0.0,sensitivity,,,,
+d_within_model_by_size,rf,10,gain_error_small,10,-0.683349073208448,not estimable,not estimable,0.1108,sensitivity,,,,
+d_within_model_by_size,rf,20,gain_error_small,10,-0.665903429350293,-0.9483517644747597,-0.09178347582258042,0.001,sensitivity,,,,
+d_within_model_by_size,rf,40,gain_error_small,10,0.03067715595699244,-0.8142531425860682,0.7987587348739056,0.0,sensitivity,,,,
+d_within_model_by_size,rf,80,gain_error_small,10,-0.21212121212121213,-0.6729559748427673,0.6883116883116883,0.0,sensitivity,,,,
+d_within_model_by_size,rf,160,gain_error_small,10,-0.5122046439880475,-0.9513481440246996,0.30477572710378376,0.0,sensitivity,,,,
+d_within_model_by_size,mlp,10,gain_error_small,10,0.17575757575757575,-0.5094339622641509,0.8064516129032258,0.0,sensitivity,,,,
+d_within_model_by_size,mlp,20,gain_error_small,10,0.2439069733276417,-0.6319251765369011,0.8091798648934834,0.0,sensitivity,,,,
+d_within_model_by_size,mlp,40,gain_error_small,10,0.11693691643036609,-0.7003493530941879,0.7730883209863557,0.0,sensitivity,,,,
+d_within_model_by_size,mlp,80,gain_error_small,10,0.15244185832977605,-0.6339869281045751,0.7358490566037735,0.0,sensitivity,,,,
+d_within_model_by_size,mlp,160,gain_error_small,10,-0.11657319263657127,-0.7754099398318784,0.620253164556962,0.0,sensitivity,,,,
+d_mean_over_sizes,ridge_degree1,mean,gain_error_small,0,undefined,undefined,undefined,1.0,sensitivity,,,,
+d_mean_over_sizes,ridge_cv,mean,gain_error_small,0,undefined,undefined,undefined,1.0,sensitivity,,,,
+d_mean_over_sizes,ridge_wide,mean,gain_error_small,40,-0.8855848207173126,-0.9494210279929856,-0.734940669323206,0.0398,sensitivity,,,10;40;80;160,
+d_mean_over_sizes,rf,mean,gain_error_small,40,-0.33988803237564,-0.6229941385090665,0.043264321770919635,0.001,sensitivity,,,20;40;80;160,
+d_mean_over_sizes,mlp,mean,gain_error_small,50,0.11449402624175767,-0.22391924849716469,0.4063854650990466,0.0,sensitivity,,,10;20;40;80;160,
+a_overall,four_models_of_proposal,all,D: test_mse vs near_mse,200,-0.1113906256795254,-0.17248150941114493,-0.054530347315438904,0.0,exploratory,,,,test MSE better
+a_overall,all_five_models,all,D: test_mse vs near_mse,250,-0.03140297190012464,-0.11460262096100668,0.04880993935260035,0.0,exploratory,,,,tie
+b_overall_without_size40,four_models_of_proposal,all_except_40,D: test_mse vs near_mse,160,-0.09233374281021045,-0.15382881356280603,-0.038256268108459404,0.0,confirmatory (same as K3),,,,test MSE better
+b_overall_without_size40,all_five_models,all_except_40,D: test_mse vs near_mse,200,0.00044444183579284147,-0.0932547802308862,0.0910514621048779,0.0,exploratory,,,,tie
+c_within_model_sizes_pooled,ridge_degree1,pooled,D: test_mse vs near_mse,50,undefined,undefined,undefined,1.0,exploratory,,,,undefined
+c_within_model_sizes_pooled,ridge_cv,pooled,D: test_mse vs near_mse,50,0.4553730102722986,not estimable,not estimable,0.3539,exploratory,,,,not estimable
+c_within_model_sizes_pooled,ridge_wide,pooled,D: test_mse vs near_mse,50,0.61736968784708,0.2838151723259722,0.9098975940653039,0.0,exploratory,,,,rival better
+c_within_model_sizes_pooled,rf,pooled,D: test_mse vs near_mse,50,-0.02077478988659387,-0.16351382935992742,0.10302207389361054,0.0,exploratory,,,,tie
+c_within_model_sizes_pooled,mlp,pooled,D: test_mse vs near_mse,50,0.07155808033927831,-0.1225167238578645,0.2753040759186105,0.0,exploratory,,,,tie
+d_mean_over_sizes,ridge_degree1,mean,D: test_mse vs near_mse,0,undefined,undefined,undefined,1.0,exploratory,,,,undefined
+d_mean_over_sizes,ridge_cv,mean,D: test_mse vs near_mse,0,undefined,undefined,undefined,1.0,exploratory,,,,undefined
+d_mean_over_sizes,ridge_wide,mean,D: test_mse vs near_mse,40,0.9442739054881935,0.5941251424665466,1.2814824558243048,0.0398,exploratory,,,10;40;80;160,rival better
+d_mean_over_sizes,rf,mean,D: test_mse vs near_mse,40,0.2615858603612512,-0.20803369536576458,0.6710375260584728,0.001,exploratory,,,20;40;80;160,tie
+d_mean_over_sizes,mlp,mean,D: test_mse vs near_mse,50,0.021114199586210636,-0.36236053941528024,0.3647886821252341,0.0,exploratory,,,10;20;40;80;160,tie
+a_overall,four_models_of_proposal,all,D: test_mse vs gain_error,200,-0.08574883391116594,-0.14241759185953626,-0.03319761657412678,0.0,exploratory,,,,test MSE better
+a_overall,all_five_models,all,D: test_mse vs gain_error,250,-0.005640226685812655,-0.08464883887846794,0.0722323342518626,0.0,exploratory,,,,tie
+b_overall_without_size40,four_models_of_proposal,all_except_40,D: test_mse vs gain_error,160,-0.06130740867135043,-0.11313117536773225,-0.015294590048834185,0.0,confirmatory (same as K3),,,,test MSE better
+b_overall_without_size40,all_five_models,all_except_40,D: test_mse vs gain_error,200,0.02911135100398743,-0.05858682570738771,0.11469599853066928,0.0,exploratory,,,,tie
+c_within_model_sizes_pooled,ridge_degree1,pooled,D: test_mse vs gain_error,50,undefined,undefined,undefined,1.0,exploratory,,,,undefined
+c_within_model_sizes_pooled,ridge_cv,pooled,D: test_mse vs gain_error,50,0.4553730102722986,not estimable,not estimable,0.3539,exploratory,,,,not estimable
+c_within_model_sizes_pooled,ridge_wide,pooled,D: test_mse vs gain_error,50,0.6190499517397772,0.2849535578961088,0.9130233914417313,0.0,exploratory,,,,rival better
+c_within_model_sizes_pooled,rf,pooled,D: test_mse vs gain_error,50,-0.016855018209878114,-0.16374329032365573,0.11241019472977569,0.0,exploratory,,,,tie
+c_within_model_sizes_pooled,mlp,pooled,D: test_mse vs gain_error,50,0.07290732360493474,-0.11397570509906463,0.2737014218927308,0.0,exploratory,,,,tie
+d_mean_over_sizes,ridge_degree1,mean,D: test_mse vs gain_error,0,undefined,undefined,undefined,1.0,exploratory,,,,undefined
+d_mean_over_sizes,ridge_cv,mean,D: test_mse vs gain_error,0,undefined,undefined,undefined,1.0,exploratory,,,,undefined
+d_mean_over_sizes,ridge_wide,mean,D: test_mse vs gain_error,40,0.9503529609249941,0.6003333395483931,1.2896301529566172,0.0398,exploratory,,,10;40;80;160,rival better
+d_mean_over_sizes,rf,mean,D: test_mse vs gain_error,40,0.21129892554152882,-0.28617095009916865,0.6607140615195539,0.001,exploratory,,,20;40;80;160,tie
+d_mean_over_sizes,mlp,mean,D: test_mse vs gain_error,50,0.055352767065819396,-0.3277338143184303,0.3904951826231525,0.0,exploratory,,,10;20;40;80;160,tie
+a_overall,four_models_of_proposal,all,D: test_mse vs near_mse_large,200,-0.005745741262298321,-0.03099680217934432,0.01748597120678876,0.0,sensitivity,,,,tie
+a_overall,all_five_models,all,D: test_mse vs near_mse_large,250,0.0758539642749877,0.013976412726370114,0.13716699575642224,0.0,sensitivity,,,,rival better
+b_overall_without_size40,four_models_of_proposal,all_except_40,D: test_mse vs near_mse_large,160,0.006694261727389961,-0.012508097889954809,0.0277392519841122,0.0,sensitivity,,,,tie
+b_overall_without_size40,all_five_models,all_except_40,D: test_mse vs near_mse_large,200,0.10027133587714987,0.027828452443512768,0.17226078607423678,0.0,sensitivity,,,,rival better
+c_within_model_sizes_pooled,ridge_degree1,pooled,D: test_mse vs near_mse_large,50,undefined,undefined,undefined,1.0,sensitivity,,,,undefined
+c_within_model_sizes_pooled,ridge_cv,pooled,D: test_mse vs near_mse_large,50,0.4553730102722986,not estimable,not estimable,0.3539,sensitivity,,,,not estimable
+c_within_model_sizes_pooled,ridge_wide,pooled,D: test_mse vs near_mse_large,50,0.6169114340581627,0.2836939405734732,0.909803626743734,0.0,sensitivity,,,,rival better
+c_within_model_sizes_pooled,rf,pooled,D: test_mse vs near_mse_large,50,0.12229687631353414,0.019156754226320526,0.22948399885450918,0.0,sensitivity,,,,rival better
+c_within_model_sizes_pooled,mlp,pooled,D: test_mse vs near_mse_large,50,-0.014215241548880209,-0.18770895628984993,0.1730302613544091,0.0,sensitivity,,,,tie
+d_mean_over_sizes,ridge_degree1,mean,D: test_mse vs near_mse_large,0,undefined,undefined,undefined,1.0,sensitivity,,,,undefined
+d_mean_over_sizes,ridge_cv,mean,D: test_mse vs near_mse_large,0,undefined,undefined,undefined,1.0,sensitivity,,,,undefined
+d_mean_over_sizes,ridge_wide,mean,D: test_mse vs near_mse_large,40,0.9503529609249941,0.6003333395483931,1.2896301529566172,0.0398,sensitivity,,,10;40;80;160,rival better
+d_mean_over_sizes,rf,mean,D: test_mse vs near_mse_large,40,0.43530508251074046,-0.029051747500578692,0.8035979826692209,0.001,sensitivity,,,20;40;80;160,tie
+d_mean_over_sizes,mlp,mean,D: test_mse vs near_mse_large,50,-0.008747869350227089,-0.31170823948952814,0.2909809788159125,0.0,sensitivity,,,10;20;40;80;160,tie
+a_overall,four_models_of_proposal,all,D: test_mse vs gain_error_large,200,0.00906760244319349,-0.012095669549320967,0.029528777297902386,0.0,sensitivity,,,,tie
+a_overall,all_five_models,all,D: test_mse vs gain_error_large,250,0.0940896398154547,0.034758938431059094,0.1532637022774703,0.0,sensitivity,,,,rival better
+b_overall_without_size40,four_models_of_proposal,all_except_40,D: test_mse vs gain_error_large,160,0.017431883687583305,-0.001455139788176862,0.03907419935285839,0.0,sensitivity,,,,tie
+b_overall_without_size40,all_five_models,all_except_40,D: test_mse vs gain_error_large,200,0.11546943931923614,0.04428495310959156,0.18651376832315425,0.0,sensitivity,,,,rival better
+c_within_model_sizes_pooled,ridge_degree1,pooled,D: test_mse vs gain_error_large,50,undefined,undefined,undefined,1.0,sensitivity,,,,undefined
+c_within_model_sizes_pooled,ridge_cv,pooled,D: test_mse vs gain_error_large,50,0.4553730102722986,not estimable,not estimable,0.3539,sensitivity,,,,not estimable
+c_within_model_sizes_pooled,ridge_wide,pooled,D: test_mse vs gain_error_large,50,0.6169114340581627,0.2836939405734732,0.909803626743734,0.0,sensitivity,,,,rival better
+c_within_model_sizes_pooled,rf,pooled,D: test_mse vs gain_error_large,50,0.1495882866126681,0.04485763762663264,0.26115520333062525,0.0,sensitivity,,,,rival better
+c_within_model_sizes_pooled,mlp,pooled,D: test_mse vs gain_error_large,50,-0.05122305683545646,-0.2192283264394748,0.12375376464530492,0.0,sensitivity,,,,tie
+d_mean_over_sizes,ridge_degree1,mean,D: test_mse vs gain_error_large,0,undefined,undefined,undefined,1.0,sensitivity,,,,undefined
+d_mean_over_sizes,ridge_cv,mean,D: test_mse vs gain_error_large,0,undefined,undefined,undefined,1.0,sensitivity,,,,undefined
+d_mean_over_sizes,ridge_wide,mean,D: test_mse vs gain_error_large,40,0.9503529609249941,0.6003333395483931,1.2896301529566172,0.0398,sensitivity,,,10;40;80;160,rival better
+d_mean_over_sizes,rf,mean,D: test_mse vs gain_error_large,40,0.5262220497076684,0.07256956278990394,0.9036968345147277,0.001,sensitivity,,,20;40;80;160,rival better
+d_mean_over_sizes,mlp,mean,D: test_mse vs gain_error_large,50,-0.06166722175782596,-0.34083204483724966,0.22406326733006013,0.0,sensitivity,,,10;20;40;80;160,tie
+a_overall,four_models_of_proposal,all,D: test_mse vs near_mse_small,200,-0.2086125477166021,-0.2839896208230016,-0.13305090010888232,0.0,sensitivity,,,,test MSE better
+a_overall,all_five_models,all,D: test_mse vs near_mse_small,250,-0.10666605528421758,-0.19675067572826765,-0.01874329771258787,0.0,sensitivity,,,,test MSE better
+b_overall_without_size40,four_models_of_proposal,all_except_40,D: test_mse vs near_mse_small,160,-0.1987342606906468,-0.2812735665525532,-0.11958311533240015,0.0,sensitivity,,,,test MSE better
+b_overall_without_size40,all_five_models,all_except_40,D: test_mse vs near_mse_small,200,-0.08111433186817651,-0.18475460094109383,0.018437787900243193,0.0,sensitivity,,,,tie
+c_within_model_sizes_pooled,ridge_degree1,pooled,D: test_mse vs near_mse_small,50,undefined,undefined,undefined,1.0,sensitivity,,,,undefined
+c_within_model_sizes_pooled,ridge_cv,pooled,D: test_mse vs near_mse_small,50,0.4553730102722986,not estimable,not estimable,0.3539,sensitivity,,,,not estimable
+c_within_model_sizes_pooled,ridge_wide,pooled,D: test_mse vs near_mse_small,50,0.6180316099866274,0.2843007279038328,0.9109978862484945,0.0,sensitivity,,,,rival better
+c_within_model_sizes_pooled,rf,pooled,D: test_mse vs near_mse_small,50,-0.10362896370317487,-0.253707583641699,0.028545057687069445,0.0,sensitivity,,,,tie
+c_within_model_sizes_pooled,mlp,pooled,D: test_mse vs near_mse_small,50,-0.02732217612954263,-0.21335038345507193,0.18631663375569504,0.0,sensitivity,,,,tie
+d_mean_over_sizes,ridge_degree1,mean,D: test_mse vs near_mse_small,0,undefined,undefined,undefined,1.0,sensitivity,,,,undefined
+d_mean_over_sizes,ridge_cv,mean,D: test_mse vs near_mse_small,0,undefined,undefined,undefined,1.0,sensitivity,,,,undefined
+d_mean_over_sizes,ridge_wide,mean,D: test_mse vs near_mse_small,40,0.9442739054881935,0.5941251424665466,1.2814824558243048,0.0398,sensitivity,,,10;40;80;160,rival better
+d_mean_over_sizes,rf,mean,D: test_mse vs near_mse_small,40,0.25619349197895225,-0.208875522638617,0.6632207623157929,0.001,sensitivity,,,20;40;80;160,tie
+d_mean_over_sizes,mlp,mean,D: test_mse vs near_mse_small,50,-0.20623384499037814,-0.5275258759482973,0.11244212438017948,0.0,sensitivity,,,10;20;40;80;160,tie
+a_overall,four_models_of_proposal,all,D: test_mse vs gain_error_small,200,-0.1827132343666379,-0.25866344766335164,-0.10858746479193318,0.0,sensitivity,,,,test MSE better
+a_overall,all_five_models,all,D: test_mse vs gain_error_small,250,-0.08186005493404569,-0.17052951790300358,0.006107736433492509,0.0,sensitivity,,,,tie
+b_overall_without_size40,four_models_of_proposal,all_except_40,D: test_mse vs gain_error_small,160,-0.16901376520417555,-0.25072582118851616,-0.09145960098426185,0.0,sensitivity,,,,test MSE better
+b_overall_without_size40,all_five_models,all_except_40,D: test_mse vs gain_error_small,200,-0.0531892544517768,-0.1551692459952651,0.045253850849122146,0.0,sensitivity,,,,tie
+c_within_model_sizes_pooled,ridge_degree1,pooled,D: test_mse vs gain_error_small,50,undefined,undefined,undefined,1.0,sensitivity,,,,undefined
+c_within_model_sizes_pooled,ridge_cv,pooled,D: test_mse vs gain_error_small,50,0.4553730102722986,not estimable,not estimable,0.3539,sensitivity,,,,not estimable
+c_within_model_sizes_pooled,ridge_wide,pooled,D: test_mse vs gain_error_small,50,0.6190499517397772,0.2849535578961088,0.9130233914417313,0.0,sensitivity,,,,rival better
+c_within_model_sizes_pooled,rf,pooled,D: test_mse vs gain_error_small,50,-0.0889788170614495,-0.23846960523709196,0.04061731999657671,0.0,sensitivity,,,,tie
+c_within_model_sizes_pooled,mlp,pooled,D: test_mse vs gain_error_small,50,0.01349243265656426,-0.20443527586523882,0.25066461625173597,0.0,sensitivity,,,,tie
+d_mean_over_sizes,ridge_degree1,mean,D: test_mse vs gain_error_small,0,undefined,undefined,undefined,1.0,sensitivity,,,,undefined
+d_mean_over_sizes,ridge_cv,mean,D: test_mse vs gain_error_small,0,undefined,undefined,undefined,1.0,sensitivity,,,,undefined
+d_mean_over_sizes,ridge_wide,mean,D: test_mse vs gain_error_small,40,0.9503529609249941,0.6003333395483931,1.2896301529566172,0.0398,sensitivity,,,10;40;80;160,rival better
+d_mean_over_sizes,rf,mean,D: test_mse vs gain_error_small,40,0.2500772835094687,-0.2146210772453609,0.6633231285384784,0.001,sensitivity,,,20;40;80;160,tie
+d_mean_over_sizes,mlp,mean,D: test_mse vs gain_error_small,50,-0.08687554690641533,-0.4738065633193222,0.2977420509753282,0.0,sensitivity,,,10;20;40;80;160,tie

@@ -1,0 +1,26 @@
+command: python pilot_ridge_grid.py; started 2026-11-27T13:58:24-05:00
+versions: python 3.14.5, numpy 2.5.4, scipy 1.18.1, sklearn 1.9.1
+W: degrees [1, 2, 3, 5, 7, 9, 11, 13, 15, 17, 19, 21] x alphas [1e-08, 1e-06, 0.0001, 0.01, 1.0, 100.0] (72 settings), extensions switched on: {'degree': True, 'alpha': True}
+size 10 pilot set 0 (1.4 s): 4000 uniform draws, ill-conditioning warnings 0
+size 10 pilot set 1 (1.4 s): 4000 uniform draws, ill-conditioning warnings 0
+size 10 pilot set 2 (1.4 s): 4000 uniform draws, ill-conditioning warnings 0
+size 20 pilot set 0 (2.4 s): 4000 uniform draws, ill-conditioning warnings 0
+size 20 pilot set 1 (2.3 s): 4000 uniform draws, ill-conditioning warnings 0
+size 20 pilot set 2 (2.3 s): 4000 uniform draws, ill-conditioning warnings 0
+size 40 pilot set 0 (4.2 s): 4000 uniform draws, ill-conditioning warnings 0
+size 40 pilot set 1 (4.2 s): 4000 uniform draws, ill-conditioning warnings 0
+size 40 pilot set 2 (4.2 s): 4000 uniform draws, ill-conditioning warnings 0
+size 80 pilot set 0 (8.4 s): 4000 uniform draws, ill-conditioning warnings 0
+size 80 pilot set 1 (8.4 s): 4000 uniform draws, ill-conditioning warnings 0
+size 80 pilot set 2 (8.4 s): 4000 uniform draws, ill-conditioning warnings 0
+size 160 pilot set 0 (17.2 s): 4000 uniform draws, ill-conditioning warnings 0
+size 160 pilot set 1 (17.2 s): 4000 uniform draws, ill-conditioning warnings 0
+size 160 pilot set 2 (17.2 s): 4000 uniform draws, ill-conditioning warnings 0
+size 10: best degree=5, alpha=0.01, mean CV MSE 0.0590481; on highest degree: False, on smallest alpha: False
+size 20: best degree=9, alpha=0.01, mean CV MSE 0.0300535; on highest degree: False, on smallest alpha: False
+size 40: best degree=13, alpha=0.0001, mean CV MSE 0.0197498; on highest degree: False, on smallest alpha: False
+size 80: best degree=15, alpha=1e-06, mean CV MSE 0.01187; on highest degree: False, on smallest alpha: False
+size 160: best degree=21, alpha=1e-08, mean CV MSE 0.00654603; on highest degree: True, on smallest alpha: True
+ill-conditioning warnings by setting (sum over sizes and sets): none
+rule: still on an edge after the extension (degree, alpha): W stays; the paper says so
+runtime 100.8 s

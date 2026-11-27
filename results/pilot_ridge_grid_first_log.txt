@@ -1,0 +1,27 @@
+command: python pilot_ridge_grid.py --candidate; started 2026-11-27T13:57:46-05:00
+versions: python 3.14.5, numpy 2.5.4, scipy 1.18.1, sklearn 1.9.1
+W: degrees [1, 2, 3, 5, 7, 9, 11, 13, 15] x alphas [1e-06, 0.0001, 0.01, 1.0, 100.0] (45 settings), extensions switched on: {'degree': False, 'alpha': False}
+size 10 pilot set 0 (0.6 s): 4000 uniform draws, ill-conditioning warnings 0
+size 10 pilot set 1 (0.6 s): 4000 uniform draws, ill-conditioning warnings 0
+size 10 pilot set 2 (0.6 s): 4000 uniform draws, ill-conditioning warnings 0
+size 20 pilot set 0 (0.9 s): 4000 uniform draws, ill-conditioning warnings 0
+size 20 pilot set 1 (0.9 s): 4000 uniform draws, ill-conditioning warnings 0
+size 20 pilot set 2 (0.9 s): 4000 uniform draws, ill-conditioning warnings 0
+size 40 pilot set 0 (1.5 s): 4000 uniform draws, ill-conditioning warnings 0
+size 40 pilot set 1 (1.6 s): 4000 uniform draws, ill-conditioning warnings 0
+size 40 pilot set 2 (1.5 s): 4000 uniform draws, ill-conditioning warnings 0
+size 80 pilot set 0 (3.1 s): 4000 uniform draws, ill-conditioning warnings 0
+size 80 pilot set 1 (2.9 s): 4000 uniform draws, ill-conditioning warnings 0
+size 80 pilot set 2 (3.1 s): 4000 uniform draws, ill-conditioning warnings 0
+size 160 pilot set 0 (5.9 s): 4000 uniform draws, ill-conditioning warnings 0
+size 160 pilot set 1 (5.9 s): 4000 uniform draws, ill-conditioning warnings 0
+size 160 pilot set 2 (5.9 s): 4000 uniform draws, ill-conditioning warnings 0
+size 10: best degree=5, alpha=0.01, mean CV MSE 0.0590481; on highest degree: False, on smallest alpha: False
+size 20: best degree=9, alpha=0.01, mean CV MSE 0.0300535; on highest degree: False, on smallest alpha: False
+size 40: best degree=13, alpha=0.0001, mean CV MSE 0.0197498; on highest degree: False, on smallest alpha: False
+size 80: best degree=15, alpha=1e-06, mean CV MSE 0.01187; on highest degree: True, on smallest alpha: True
+size 160: best degree=15, alpha=1e-06, mean CV MSE 0.0104086; on highest degree: True, on smallest alpha: True
+ill-conditioning warnings by setting (sum over sizes and sets): none
+rule: extend W once (degree, alpha)
+W_EXTEND in pendulum_il/sizes.py is {'degree': True, 'alpha': True}, as the rule asks; next: python pilot_ridge_grid.py
+runtime 35.9 s

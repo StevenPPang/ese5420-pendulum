@@ -2,12 +2,22 @@
 
 Usage:  python check_rerun.py results_committed results [--paper-old paper_committed --paper-new paper] [--tol 1e-9]
 
-Compares results.json, compare.json, check_gym.json (every number within a relative tolerance, other values exactly),
-the CSVs per_seed, cv_table, compare_per_seed, compare_cv_table (same columns and rows; numeric cells within the
-tolerance) and, if given, the \\newcommand values of numbers.tex (exactly). Timing fields are ignored: JSON keys
-runtime_s, started and any key starting with "seconds"; CSV columns starting with "seconds"; the macro \\runtimeMin
-and the comment lines of numbers.tex. Prints one line per file and a last line
-"RERUN MATCHES THE COMMITTED RUN" (exit code 0) or "RERUN DIFFERS: n file(s)" (exit code 1).
+Compares every result file of the baseline, the comparison, the size run and the relation analysis and, if the
+paper folders are given, paper/numbers.tex and paper/fig_facts.json:
+  JSON (results.json, compare.json, check_gym.json, sizes.json, relation.json, fig_facts.json): every number within
+    a relative tolerance, other values exactly;
+  CSV (per_seed, cv_table, compare_per_seed, compare_cv_table, sizes_points, sizes_cv_table, pilot_ridge_grid_first,
+    pilot_ridge_grid, relation_table, summary_by_size): same columns and rows, numeric cells within the tolerance;
+  sizes_margins.npz: every array (m_theta, m_omega) by dtype, shape and value within the tolerance, not by file
+    hash (the zip container stores write times);
+  numbers.tex: the \\newcommand values exactly.
+Ignored: timing fields (JSON keys runtime_s, started and any key starting with "seconds"; CSV columns starting
+with "seconds"; the macro \\runtimeMin and the comment lines of numbers.tex) and the key input_sha256 of
+relation.json (the hash of sizes_points.csv, whose seconds column changes with every run; sizes_points.csv itself
+is compared cell by cell). Log files are not compared. A file missing on either side counts as a difference.
+Prints one line per file ("same", "MISSING: ..." or the number of differing values with the first five and the
+largest relative difference |old - new| / max(|old|, |new|) with its place), then the ignored fields, and a last
+line "RERUN MATCHES THE COMMITTED RUN" (exit code 0) or "RERUN DIFFERS: n file(s)" (exit code 1).
 """
 import csv
 import json
@@ -16,9 +26,21 @@ import re
 import sys
 from pathlib import Path
 
-JSON_FILES = ["results.json", "compare.json", "check_gym.json"]
-CSV_FILES = ["per_seed.csv", "cv_table.csv", "compare_per_seed.csv", "compare_cv_table.csv"]
+RESULT_FILES = [
+    "results.json", "compare.json", "check_gym.json",
+    "per_seed.csv", "cv_table.csv", "compare_per_seed.csv", "compare_cv_table.csv",
+    "sizes_points.csv", "sizes_cv_table.csv", "sizes.json", "sizes_margins.npz",
+    "pilot_ridge_grid_first.csv", "pilot_ridge_grid.csv",
+    "relation.json", "relation_table.csv", "summary_by_size.csv",
+]
+PAPER_FILES = ["numbers.tex", "fig_facts.json"]
+JSON_FILES = [f for f in RESULT_FILES if f.endswith(".json")]
+CSV_FILES = [f for f in RESULT_FILES if f.endswith(".csv")]
+NPZ_FILES = [f for f in RESULT_FILES if f.endswith(".npz")]
+EXTRA_IGNORED = {"relation.json": ("input_sha256",)}
 IGNORED_MACROS = {"runtimeMin"}
+KEY_COLUMNS = ("size", "seed", "model", "family", "setting", "level", "kind", "name", "variable",
+               "predictor", "degree", "alpha")
 MAX_SHOWN = 5
 MACRO = re.compile(r"^\\newcommand\{\\([A-Za-z]+)\}\{(.*)\}\s*$")
 
@@ -37,23 +59,30 @@ def close(a, b, tol):
     return a == b or abs(a - b) <= tol * max(abs(a), abs(b))
 
 
-def walk(a, b, tol, path, ignored):
-    """Yield (path, old, new) for every value that differs; add ignored timing paths to `ignored`."""
+def rel_diff(a, b):
+    """|a - b| / max(|a|, |b|) for two numbers that differ; inf when one is nan or infinite."""
+    if math.isnan(a) or math.isnan(b) or math.isinf(a) or math.isinf(b):
+        return math.inf
+    return abs(a - b) / max(abs(a), abs(b))
+
+
+def walk(a, b, tol, path, ignored, extra=()):
+    """Yield (path, old, new) for every value that differs; add ignored paths to `ignored`."""
     if isinstance(a, dict) and isinstance(b, dict):
         for k in sorted(set(a) | set(b)):
             p = f"{path}/{k}"
-            if is_timing_key(k):
+            if is_timing_key(k) or k in extra:
                 ignored.add(re.sub(r"\[\d+\]", "[*]", p.lstrip("/")))
             elif k not in a or k not in b:
                 yield p, a.get(k, "<missing>"), b.get(k, "<missing>")
             else:
-                yield from walk(a[k], b[k], tol, p, ignored)
+                yield from walk(a[k], b[k], tol, p, ignored, extra)
     elif isinstance(a, list) and isinstance(b, list):
         if len(a) != len(b):
             yield path, f"<{len(a)} items>", f"<{len(b)} items>"
         else:
             for i, (x, y) in enumerate(zip(a, b)):
-                yield from walk(x, y, tol, f"{path}[{i}]", ignored)
+                yield from walk(x, y, tol, f"{path}[{i}]", ignored, extra)
     elif is_number(a) and is_number(b):
         if not close(a, b, tol):
             yield path, a, b
@@ -75,13 +104,14 @@ def cell(s):
     return s
 
 
-def diff_json(old, new, tol, ignored):
+def diff_json(old, new, tol, ignored, extra=()):
     a = json.loads(old.read_text(encoding="utf-8"))
     b = json.loads(new.read_text(encoding="utf-8"))
-    return list(walk(a, b, tol, "", ignored))
+    return list(walk(a, b, tol, "", ignored, extra))
 
 
-def diff_csv(old, new, tol, ignored):
+def diff_csv(old, new, tol, ignored, labels=None):
+    """Cell-by-cell differences; `labels` gets the key columns of every row that differs."""
     with open(old, newline="", encoding="utf-8") as f:
         ra = list(csv.reader(f))
     with open(new, newline="", encoding="utf-8") as f:
@@ -92,6 +122,7 @@ def diff_csv(old, new, tol, ignored):
         return [("columns", ",".join(ra[0]), ",".join(rb[0]))]
     cols = ra[0]
     ignored.update(c for c in cols if c.startswith("seconds"))
+    keys = [j for j, c in enumerate(cols) if c in KEY_COLUMNS]
     out = []
     if len(ra) != len(rb):
         out.append(("rows", len(ra) - 1, len(rb) - 1))
@@ -99,10 +130,41 @@ def diff_csv(old, new, tol, ignored):
         if len(x) != len(y):
             out.append((f"row {i}", f"<{len(x)} cells>", f"<{len(y)} cells>"))
             continue
+        n_before = len(out)
         for c, u, v in zip(cols, x, y):
             if c.startswith("seconds"):
                 continue
             out.extend((f"row {i} {c}{p}", s, t) for p, s, t in walk(cell(u), cell(v), tol, "", set()))
+        if labels is not None and len(out) > n_before and keys:
+            labels[f"row {i}"] = ", ".join(f"{cols[j]}={x[j]}" for j in keys)
+    return out
+
+
+def diff_npz(old, new, tol):
+    """Element-by-element differences of the arrays in two .npz files."""
+    import numpy as np
+    out = []
+    with np.load(old, allow_pickle=False) as fa, np.load(new, allow_pickle=False) as fb:
+        for k in sorted(set(fa.files) | set(fb.files)):
+            if k not in fa.files or k not in fb.files:
+                out.append((k, "<present>" if k in fa.files else "<missing>",
+                            "<present>" if k in fb.files else "<missing>"))
+                continue
+            a, b = fa[k], fb[k]
+            if a.dtype != b.dtype or a.shape != b.shape:
+                out.append((f"{k} dtype and shape", f"{a.dtype} {a.shape}", f"{b.dtype} {b.shape}"))
+                continue
+            if a.dtype.kind not in "fiub":
+                if not np.array_equal(a, b):
+                    out.append((k, "<values>", "<other values>"))
+                continue
+            x, y = a.astype(np.float64), b.astype(np.float64)
+            with np.errstate(invalid="ignore"):
+                same = (x == y) | (np.abs(x - y) <= tol * np.maximum(np.abs(x), np.abs(y)))
+            same |= np.isnan(x) & np.isnan(y)
+            for idx in np.argwhere(~same):
+                i = tuple(int(v) for v in idx)
+                out.append((f"{k}[{', '.join(map(str, i))}]", float(x[i]), float(y[i])))
     return out
 
 
@@ -127,24 +189,60 @@ def diff_tex(old, new, tol, ignored):
             for k in sorted(set(a) | set(b)) if a.get(k) != b.get(k)]
 
 
-def check(old_dir, new_dir, paper_old=None, paper_new=None, tol=1e-9, out=print):
-    """Compare the files; print the report through `out`; return the number of files that differ."""
-    jobs = [(Path(old_dir), Path(new_dir), f, diff_json) for f in JSON_FILES]
-    jobs += [(Path(old_dir), Path(new_dir), f, diff_csv) for f in CSV_FILES]
+def diff_file(name, old, new, tol, ignored, labels):
+    """Differences of one file, by its kind."""
+    if name.endswith(".json"):
+        return diff_json(old, new, tol, ignored, EXTRA_IGNORED.get(name, ()))
+    if name.endswith(".csv"):
+        return diff_csv(old, new, tol, ignored, labels)
+    if name.endswith(".npz"):
+        return diff_npz(old, new, tol)
+    return diff_tex(old, new, tol, ignored)
+
+
+def largest(diffs, labels):
+    """The line with the largest relative difference among the numeric differences."""
+    best = None
+    for p, x, y in diffs:
+        if is_number(x) and is_number(y):
+            r = rel_diff(float(x), float(y))
+            if best is None or r > best[0]:
+                best = (r, p, x, y)
+    if best is None:
+        return "largest relative difference: none numeric (only text, missing values or shapes differ)"
+    r, p, x, y = best
+    m = re.match(r"(row \d+)(.*)$", p)
+    if m and m.group(1) in labels:
+        p = f"{m.group(1)} ({labels[m.group(1)]}){m.group(2)}"
+    return f"largest relative difference {r:.2e} at {p}: {x}  ->  {y}"
+
+
+def check(old_dir, new_dir, paper_old=None, paper_new=None, tol=1e-9, out=print, files=None):
+    """Compare the files; print the report through `out`; return the number of files that differ.
+
+    `files` limits the result files compared (default: all of RESULT_FILES).
+    """
+    names = RESULT_FILES if files is None else list(files)
+    jobs = [(Path(old_dir), Path(new_dir), f) for f in names]
     if paper_old and paper_new:
-        jobs.append((Path(paper_old), Path(paper_new), "numbers.tex", diff_tex))
+        jobs += [(Path(paper_old), Path(paper_new), f) for f in PAPER_FILES]
     n_bad = 0
     ignored_all = []
     width = max(len(j[2]) for j in jobs)
-    for d_old, d_new, name, fn in jobs:
+    for d_old, d_new, name in jobs:
         old, new = d_old / name, d_new / name
         missing = [str(p) for p in (old, new) if not p.is_file()]
         if missing:
             n_bad += 1
             out(f"{name:<{width}}  MISSING: {', '.join(missing)}")
             continue
-        ignored = set()
-        diffs = fn(old, new, tol, ignored)
+        ignored, labels = set(), {}
+        try:
+            diffs = diff_file(name, old, new, tol, ignored, labels)
+        except Exception as err:  # an unreadable file is a difference, not a crash
+            n_bad += 1
+            out(f"{name:<{width}}  UNREADABLE: {type(err).__name__}: {err}")
+            continue
         if ignored:
             ignored_all.append(f"{name}: {', '.join(sorted(ignored))}")
         if not diffs:
@@ -154,6 +252,7 @@ def check(old_dir, new_dir, paper_old=None, paper_new=None, tol=1e-9, out=print)
         out(f"{name:<{width}}  {len(diffs)} value(s) differ; first {min(len(diffs), MAX_SHOWN)}:")
         for p, x, y in diffs[:MAX_SHOWN]:
             out(f"    {p}: {x}  ->  {y}")
+        out("    " + largest(diffs, labels))
     out(f"Ignored (timing, relative tolerance {tol:g} for numbers): " + ("; ".join(ignored_all) or "none"))
     out("RERUN MATCHES THE COMMITTED RUN" if n_bad == 0 else f"RERUN DIFFERS: {n_bad} file(s)")
     return n_bad

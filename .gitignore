@@ -3,3 +3,7 @@ __pycache__/
 .venv/
 .DS_Store
 results_committed/
+results_quick/
+paper_quick/
+paper_committed/
+results_pilot_partial/
