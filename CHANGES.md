@@ -66,3 +66,30 @@ up to about 20 min on a 4-core laptop, since the forest fits run on all cores.
 
 ## Rerun check
 - New `check_rerun.py` compares a rerun's `results/` (and optionally `paper/numbers.tex`) with the committed files, ignoring only timing fields, and ends with `RERUN MATCHES THE COMMITTED RUN` or `RERUN DIFFERS: n file(s)`; `test_check_rerun.py` adds 4 tests (29 in total), and the README's "Run it" section now lists the full rerun for Windows and macOS.
+
+## Readability pass (30 Nov 2026)
+- Every `.py` file (the seven library modules, the twelve scripts and the eight test files) is rewritten for
+  readability only: a header with inputs, outputs and an example command; type hints; docstrings with arguments,
+  array shapes and units; descriptive local names; section dividers; and long functions split into named steps
+  (`main()` of `run_baseline.py`, `analyze()` of `pendulum_il/relation.py`, `macros()` of `make_draft_numbers.py`).
+- Nothing a result depends on changed: no public name, signature, printed line, file format, random draw or order of
+  arithmetic. Three internal names went: the alias `rc` in `run_sizes.py` (now `run_compare`) and two unused imports
+  (`expert` in `run_compare.py`, `K_LQR` in `run_sizes.py`). A few literals became named constants with the same
+  value (`CLIP_TOLERANCE`, `GAIN_STEP`, `ZERO_SUCCESS_ALPHA`, ...).
+- Checked on macOS (Python 3.13.3, the pinned packages), before against after: the full test suite gives the same
+  outcome (122 passed, 10 xfailed; the ten are the forest reproductions that need the Windows environment); from the
+  committed `results/`, steps 12, 13, 15 and 15b write `numbers.tex`, `numbers_analysis.tex`, the five `tab_*.tex`,
+  `fig_facts.json` and every figure byte for byte as before; a full run of steps 5 to 13 gives identical result
+  files apart from timing fields, and `check_rerun.py` reports that the two runs match. Not rerun on Windows.
+- This folder is now the only copy of the code. The copies kept with the baseline checkpoint, the early draft and
+  the rerun checks were removed; the git history here holds those versions (`206e2bf` to `40f565c`, `081b19a`,
+  `7038485`), and the result files of the macOS rerun are in `../review/rerun-mac/`.
+- README: step 15 prints `(220 macros)`, not 216 (the text was out of date; the script's output did not change).
+
+## Interval check as macros (30 Nov 2026)
+
+- The limitations quote how often the 95% interval of the overall correlation contains zero on generated data
+  with no relation (183 of 200). That number was typed into the draft by hand; `make_draft_numbers.py` now writes
+  it as the macros `intervalCheckHits`, `intervalCheckSets` and `intervalCheckPct` (223 macros in all).
+- `test_relation.py`: the loop of that check is now the function `independent_columns_hits`, used by the test and
+  by `make_draft_numbers.py`. The test prints and asserts what it did before; no other output file changed.

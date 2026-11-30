@@ -42,6 +42,10 @@ model) and `results/sizes_points.csv` (one row per fitted model).
 | `run_sizes.py` | Size run: five models (ridge degree 1, CV ridge, wide-grid ridge, random forest, MLP) at 10, 20, 40, 80 and 160 training trajectories, 10 training sets per size, one row per fitted model (250 rows); `--quick` is a chain check that writes only to `results_quick/` |
 | `analyze_relation.py` | Relation between test torque MSE and closed-loop success over every fitted model of the size run; writes `relation.json`, `relation_table.csv`, `summary_by_size.csv` and `relation_log.txt` next to its input |
 | `make_figures.py` | Draws the four figures of the analysis from the result files of one run; writes them and `fig_facts.json` to `paper/` |
+| `make_draft_numbers.py` | Writes the numbers and tables of the analysis-stage draft from the result files of one run: `paper/numbers_analysis.tex` (LaTeX macros) and the table bodies `paper/tab_methods.tex`, `tab_relation.tex`, `tab_paired.tex`, `tab_persize.tex`, `tab_wide.tex`. It stops with an error if a sentence of the draft that it guards no longer holds (for example "ties at 10 trajectories, beyond the error bar from 20 on"). Added on 30 Nov 2026, after the committed session; it computes nothing new except the share of test pairs at rest |
+| `make_print_figures.py` | Draws the four figures again at the size they have in the paper (5.5 in wide, fonts 7.5 to 8.5 pt on paper), from the same `sizes_points.csv` and with the helpers of `make_figures.py`; writes `paper/fig_*_print.pdf` and `.png`. The per-seed and tolerance figures are one row of five panels. Added on 30 Nov 2026 because the slide-format figures, shrunk to fit the page, had labels near 5 pt |
+| `test_print_figures.py` | 5 checks of `make_print_figures.py` (files, nothing cut off, page width, repeatable, stops if a point lies under the in-plot legend) |
+| `test_draft_numbers.py` | 16 checks of `make_draft_numbers.py` (rounding, macro names, K1 to K4 against `relation_table.csv`, the baseline in every table); not part of the 111 tests of step 4 |
 | `test_pendulum_il.py` | 11 correctness tests for the simulator, the expert, the folds and the error bars |
 | `test_compare.py` | 14 tests for the comparison, including reproduction of the committed ridge numbers |
 | `test_sizes.py` | 35 tests of the size run (with `SIZES_ALL_SEEDS=1`, as in step 4): the committed size-40 models reproduce on all ten seeds, seed streams and disjoint training sets, margins, probe diagnostics, leakage guards for the wide ridge grid, a repeatable quick run, the pilot, and clipping |
@@ -173,6 +177,17 @@ What each step prints when all is well, and how long it took in my last full ses
     ```
     and exits with code 0. The steps were walked in a fresh clone on 27 Nov 2026 and ended in the verdict line
     above.
+
+The draft of the analysis stage (`../paper/draft.pdf`) is built from these files in two more steps, which are not
+part of the session above and change no result file. Step 16 needs the manuscript folder (`../paper` with
+`main.tex`, `refs.bib` and `build_pdf.sh`), which is kept outside this repository:
+```
+.venv/bin/python make_draft_numbers.py                        # 15: numbers_analysis.tex and five table bodies in paper/
+.venv/bin/python make_print_figures.py                        # 15b: the four figures at the size of the page
+cd ../paper && bash build_pdf.sh                              # 16: copies them and the four figures, runs pdflatex and bibtex
+```
+Step 15 prints `wrote .../numbers_analysis.tex (223 macros) and 5 table bodies: ...`; step 16 ends with
+`wrote draft.pdf; errors, undefined references or overfull lines in the final pass: 0`.
 
 `check_rerun.py` compares every computed value: numbers in the JSON files and CSVs within a relative tolerance of
 1e-9 (raw floats may differ in the last digits), the arrays `m_theta` and `m_omega` of `sizes_margins.npz`
