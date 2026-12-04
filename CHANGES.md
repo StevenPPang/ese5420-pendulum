@@ -93,3 +93,9 @@ up to about 20 min on a 4-core laptop, since the forest fits run on all cores.
   it as the macros `intervalCheckHits`, `intervalCheckSets` and `intervalCheckPct` (223 macros in all).
 - `test_relation.py`: the loop of that check is now the function `independent_columns_hits`, used by the test and
   by `make_draft_numbers.py`. The test prints and asserts what it did before; no other output file changed.
+
+## Standard error of one success rate as a macro (4 Dec 2026)
+
+- The draft now states the largest binomial standard error of one success rate over the 500 test starts,
+  sqrt(0.25 / 500) = 0.022, as the proposal feedback asked. `make_draft_numbers.py` writes it as the macro
+  `succSeMax` (224 macros in all). No other output file changed.

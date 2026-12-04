@@ -471,6 +471,8 @@ def _put_counts(table: _MacroTable, d: Run) -> None:
     table.put("clipPctLo", f"{100 * min(clip):.1f}")
     table.put("clipPctHi", f"{100 * max(clip):.1f}")
     table.put("expertFailTight", round(sizes["n_test_starts"] * (1 - sizes["expert_success"]["0.05"])))
+    # Largest standard error of one success rate over the test starts: a true rate of 0.5 gives sqrt(0.25 / n).
+    table.put("succSeMax", f"{np.sqrt(0.25 / sizes['n_test_starts']):.3f}")
 
 
 def _put_confirmatory(table: _MacroTable, d: Run) -> None:
