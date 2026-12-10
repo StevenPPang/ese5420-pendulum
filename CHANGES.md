@@ -99,3 +99,16 @@ up to about 20 min on a 4-core laptop, since the forest fits run on all cores.
 - The draft now states the largest binomial standard error of one success rate over the 500 test starts,
   sqrt(0.25 / 500) = 0.022, as the proposal feedback asked. `make_draft_numbers.py` writes it as the macro
   `succSeMax` (224 macros in all). No other output file changed.
+
+## Start check and the highest-MSE models as macros (10 Dec 2026)
+
+- New check for the final paper: the K1 and K2 intervals when every bootstrap resample also draws the 500 test
+  starts with replacement (the same draw for every model), with success recounted from `sizes_margins.npz`.
+  `make_draft_numbers.py` computes it in `_put_start_check` with the resampling arrays of
+  `pendulum_il.relation.draw_indices` and writes the macros `startCheckKOneLo`, `startCheckKOneHi`,
+  `startCheckKTwoLo` and `startCheckKTwoHi` (K1: -0.86 to -0.81; K2: -0.51 to +0.31). Before the check the function
+  computes both intervals with the starts fixed and requires the ends stored in `relation.json`. Test MSE is not
+  recomputed: the errors per test trajectory were not saved.
+- Two macros say how typical the model with the highest test MSE is: `topMseCount` (25, one tenth of all fitted
+  models, those with the highest test MSE) and `topMseZero` (22 of them have zero success).
+- 230 macros in all. No result file and no other output file changed.

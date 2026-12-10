@@ -186,7 +186,7 @@ part of the session above and change no result file. Step 16 needs the manuscrip
 .venv/bin/python make_print_figures.py                        # 15b: the four figures at the size of the page
 cd ../paper && bash build_pdf.sh                              # 16: copies them and the four figures, runs pdflatex and bibtex
 ```
-Step 15 prints `wrote .../numbers_analysis.tex (224 macros) and 5 table bodies: ...`; step 16 ends with
+Step 15 prints `wrote .../numbers_analysis.tex (230 macros) and 5 table bodies: ...`; step 16 ends with
 `wrote draft.pdf; errors, undefined references or overfull lines in the final pass: 0`.
 
 `check_rerun.py` compares every computed value: numbers in the JSON files and CSVs within a relative tolerance of
